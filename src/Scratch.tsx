@@ -9,8 +9,6 @@ export function Scratch({
 }) {
   const ref = useRef<HTMLCanvasElement>(null),
     [done, set] = useState(false);
-  const [hint, mark] = useState(-1);
-  const [progress, update] = useState(0);
   const last = useRef<number[]>([]);
   const revealed = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -48,7 +46,7 @@ export function Scratch({
     ctx.textAlign = "center";
     ctx.fillText("✧  Cào để mở bí mật  ✧", 300, 86);
     ctx.globalCompositeOperation = "destination-out";
-    ctx.lineWidth = 88;
+    ctx.lineWidth = 66;
     ctx.lineCap = "round";
   }, []);
   function erase(e: React.PointerEvent<HTMLCanvasElement>) {
@@ -67,18 +65,9 @@ export function Scratch({
     ctx.stroke();
     last.current = [x, y];
     const data = ctx.getImageData(0, 0, 600, 150).data;
-    let remaining = 0,
-      first = -1;
-    for (let i = 3; i < data.length; i += 4)
-      if (data[i]) {
-        if (first === -1) first = (i - 3) / 4;
-        remaining++;
-      }
-    if (!remaining) reveal();
-    else {
-      update(Math.floor((90000 - remaining) / 900));
-      mark(remaining < 1800 ? first : -1);
-    }
+    let cleared = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] < 80) cleared++;
+    if (cleared >= 90000 * 0.4) reveal();
   }
   return (
     <div className="scratch">
@@ -87,58 +76,37 @@ export function Scratch({
           {children}
         </div>
       ) : (
-        <>
-          <div style={{ position: "relative" }}>
-            <canvas
-              ref={ref}
-              tabIndex={0}
-              onKeyDown={(e) => {
-                const step: Record<string, number[]> = {
-                  ArrowLeft: [-36, 0],
-                  ArrowRight: [36, 0],
-                  ArrowUp: [0, -36],
-                  ArrowDown: [0, 36],
-                };
-                const dir = step[e.key];
-                if (!dir) return;
-                e.preventDefault();
-                e.stopPropagation();
-                stroke(
-                  Math.max(0, Math.min(600, (last.current[0] ?? 0) + dir[0])),
-                  Math.max(0, Math.min(150, (last.current[1] ?? 0) + dir[1])),
-                );
-              }}
-              width="600"
-              height="150"
-              aria-label="Cào hết lớp nhũ bằng tay, chuột hoặc phím mũi tên"
-              onPointerDown={(e) => {
-                last.current = [];
-                e.currentTarget.setPointerCapture(e.pointerId);
-                erase(e);
-              }}
-              onPointerMove={(e) => {
-                if (e.currentTarget.hasPointerCapture(e.pointerId)) erase(e);
-              }}
-            />
-            {hint >= 0 && (
-              <i
-                aria-hidden
-                style={{
-                  position: "absolute",
-                  pointerEvents: "none",
-                  left: (hint % 600) / 6 + "%",
-                  top: Math.floor(hint / 600) / 1.5 + "%",
-                  border: "2px solid #a03250",
-                  width: 16,
-                  height: 16,
-                  borderRadius: "50%",
-                  transform: "translate(-50%,-50%)",
-                }}
-              />
-            )}
-          </div>
-          <small>Cào hết lớp nhũ · {progress}%</small>
-        </>
+        <canvas
+          ref={ref}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            const step: Record<string, number[]> = {
+              ArrowLeft: [-36, 0],
+              ArrowRight: [36, 0],
+              ArrowUp: [0, -36],
+              ArrowDown: [0, 36],
+            };
+            const dir = step[e.key];
+            if (!dir) return;
+            e.preventDefault();
+            e.stopPropagation();
+            stroke(
+              Math.max(0, Math.min(600, (last.current[0] ?? 0) + dir[0])),
+              Math.max(0, Math.min(150, (last.current[1] ?? 0) + dir[1])),
+            );
+          }}
+          width="600"
+          height="150"
+          aria-label="Cào lớp nhũ bằng tay, chuột hoặc phím mũi tên"
+          onPointerDown={(e) => {
+            last.current = [];
+            e.currentTarget.setPointerCapture(e.pointerId);
+            erase(e);
+          }}
+          onPointerMove={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) erase(e);
+          }}
+        />
       )}
     </div>
   );

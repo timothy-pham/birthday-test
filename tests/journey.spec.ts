@@ -372,14 +372,21 @@ async function scratchAll(page: Page) {
   await cover.scrollIntoViewIfNeeded();
   const r = (await cover.boundingBox())!;
   await expect(page.getByText("Mở không cần cào")).toHaveCount(0);
-  for (const fraction of [0.5, 0.1, 0.9]) {
+  await expect(page.locator(".scratch small")).toHaveCount(0);
+  await page.mouse.move(r.x + 2, r.y + r.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(r.x + r.width * 0.25, r.y + r.height * 0.5, {
+    steps: 6,
+  });
+  await page.mouse.up();
+  await expect(cover).toBeVisible();
+  for (const fraction of [0.5, 0.15]) {
     await page.mouse.move(r.x + 2, r.y + r.height * fraction);
     await page.mouse.down();
     await page.mouse.move(r.x + r.width - 2, r.y + r.height * fraction, {
       steps: 12,
     });
     await page.mouse.up();
-    if (fraction === 0.5) await expect(cover).toBeVisible();
   }
   await expect(cover).toHaveCount(0);
 }
