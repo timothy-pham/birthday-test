@@ -82,6 +82,7 @@ function App() {
                 noValidate
                 onSubmit={async (e) => {
                   e.preventDefault();
+                  music.start();
                   const input = e.currentTarget.elements.namedItem(
                     "pass",
                   ) as HTMLInputElement;

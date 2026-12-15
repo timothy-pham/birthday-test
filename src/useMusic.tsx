@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Music, Pause } from "lucide-react";
 import { useFile } from "./Media";
 import { setSound } from "./sound";
@@ -9,6 +9,9 @@ export function useMusic(book?: Session) {
   const [enabled, enable] = useState(true),
     [playing, mark] = useState(false),
     [volume, change] = useState(0.35);
+  const enabledRef = useRef(true);
+  const pending = useRef(false);
+  enabledRef.current = enabled;
   const id = book?.data.settings.music ?? "";
   const { url } = useFile(book, id);
   const src =
@@ -19,41 +22,55 @@ export function useMusic(book?: Session) {
     setSound(playing, volume);
   }, [playing, volume]);
   useEffect(() => () => setSound(false, 0), []);
+  const start = useCallback(() => {
+    const a = audio.current;
+    if (!a || !enabledRef.current || !a.paused || pending.current) return;
+    pending.current = true;
+    void a
+      .play()
+      .then(() => {
+        pending.current = false;
+        if (!enabledRef.current) {
+          a.pause();
+          mark(false);
+        } else {
+          mark(true);
+        }
+      })
+      .catch(() => {
+        pending.current = false;
+        mark(false);
+      });
+  }, []);
   useEffect(() => {
     const a = audio.current!;
+    pending.current = false;
     if (!enabled) {
       a.pause();
       mark(false);
       return;
     }
-    let active = true;
-    function begin() {
-      if (!a.paused) return;
-      void a
-        .play()
-        .then(() => {
-          if (active) mark(true);
-        })
-        .catch(() => {
-          if (active) mark(false);
-        });
-    }
-    begin();
-    const events = ["pointerup", "keydown", "touchend", "click"];
+    start();
+    const events = ["pointerdown", "touchstart", "click", "keydown"];
     const retry = (e: Event) => {
       if (e.target instanceof Element && e.target.closest(".music")) return;
-      begin();
+      start();
     };
+    a.addEventListener("canplay", start);
     events.forEach((k) => document.addEventListener(k, retry, true));
     return () => {
-      active = false;
+      a.removeEventListener("canplay", start);
       events.forEach((k) => document.removeEventListener(k, retry, true));
     };
-  }, [enabled, src]);
+  }, [enabled, src, start]);
   return {
+    start,
     element: (
       <audio
+        autoPlay
         loop
+        playsInline
+        preload="auto"
         ref={audio}
         src={src}
         onPlaying={() => mark(true)}
@@ -66,12 +83,14 @@ export function useMusic(book?: Session) {
           aria-label={playing ? "Tạm dừng nhạc" : "Phát nhạc"}
           onClick={() => {
             if (playing) {
+              enabledRef.current = false;
               enable(false);
               audio.current?.pause();
               mark(false);
             } else {
+              enabledRef.current = true;
               enable(true);
-              void audio.current?.play().catch(() => mark(false));
+              start();
             }
           }}
         >
