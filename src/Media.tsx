@@ -361,7 +361,7 @@ export function Gallery({
             <p>{current.description}</p>
             {current.secret && (
               <details
-                key={current.id}
+                key={"secret-" + current.id}
                 className="note"
                 onToggle={(e) => {
                   if (e.currentTarget.open) egg("photo", current.secret);
