@@ -5,18 +5,18 @@
     "sender": "Em",
     "birth": "",
     "since": "",
-    "invitation": "Em mời chị đến dự một bữa tiệc nhỏ giữa những vì sao.\nKhách mời duy nhất là chị!",
+    "invitation": "{{Xưng}} mời {{gọi}} đến dự một bữa tiệc nhỏ giữa những vì sao.\nKhách mời duy nhất là {{gọi}}!",
     "greeting": "Chúc mừng sinh nhật,",
-    "wish": "Nhắm mắt lại và ước một điều nhé, chị yêu!",
-    "final": "Giữa cả vũ trụ bao la, em thật vui vì mình đã gặp nhau.",
+    "wish": "Nhắm mắt lại và ước một điều nhé, {{gọi}} yêu!",
+    "final": "Giữa cả vũ trụ bao la, thật vui vì chúng mình đã gặp nhau.",
     "stars": [
       {
         "id": "s1",
-        "text": "Mong chị luôn ngủ ngon."
+        "text": "Mong {{gọi}} luôn ngủ ngon."
       },
       {
         "id": "s2",
-        "text": "Mong chị được làm điều mình thích."
+        "text": "Mong {{gọi}} được làm điều mình thích."
       },
       {
         "id": "s3",
@@ -42,7 +42,7 @@
       "date": "",
       "title": "Ngày đầy nắng",
       "caption": "Một chút dịu dàng",
-      "description": "Viết về một ngày chị muốn nhớ mãi.",
+      "description": "Viết về một ngày {{gọi}} muốn nhớ mãi.",
       "secret": ""
     },
     {
@@ -57,25 +57,25 @@
     }
   ],
   "letter": {
-    "body": "Gửi chị, người em thương nhất,\n\nChúc mừng sinh nhật chị!\nCảm ơn chị vì những nụ cười, những phút ngốc nghếch và cả những lần mình giận nhau tí xíu.\n\nEm chưa biết mai này ra sao, chỉ mong chúng mình còn thật nhiều ngày cùng nhau viết tiếp cuốn sổ này.\n\nTuổi mới, chúc chị bình an, được đi thật xa và luôn có một nơi ấm áp để trở về.\n\nEm thương chị nhiều hơn tất cả những vì sao trong vũ trụ nhỏ này.",
-    "signature": "Thương chị,",
+    "body": "Gửi {{gọi}}, người {{xưng}} thương nhất,\n\nChúc mừng sinh nhật {{gọi}}!\nCảm ơn {{gọi}} vì những nụ cười, những phút ngốc nghếch và cả những lần mình giận nhau tí xíu.\n\n{{Xưng}} chưa biết mai này ra sao, chỉ mong chúng mình còn thật nhiều ngày cùng nhau viết tiếp cuốn sổ này.\n\nTuổi mới, chúc {{gọi}} bình an, được đi thật xa và luôn có một nơi ấm áp để trở về.\n\n{{Xưng}} thương {{gọi}} nhiều hơn tất cả những vì sao trong vũ trụ nhỏ này.",
+    "signature": "Thương {{gọi}},",
     "voice": ""
   },
   "games": {
     "choices": [
       {
         "id": "c1",
-        "text": "Chị"
+        "text": "{{Gọi}}"
       },
       {
         "id": "c2",
-        "text": "Em"
+        "text": "{{Xưng}}"
       }
     ],
-    "cute": "Máy chấm điểm đã kiểm tra lại ba lần. Vẫn là chị!",
+    "cute": "Máy chấm điểm đã kiểm tra lại ba lần. Vẫn là {{gọi}}!",
     "threshold": 5,
-    "low": "Tim còn lại em giữ hộ nhé!",
-    "high": "Chị bắt được cả tim em rồi!",
+    "low": "Tim còn lại {{xưng}} giữ hộ nhé!",
+    "high": "{{Gọi}} bắt được cả tim {{xưng}} rồi!",
     "quiz": [
       {
         "id": "q1",
@@ -83,14 +83,14 @@
         "answers": [
           {
             "id": "a1",
-            "text": "Em"
+            "text": "{{Xưng}}"
           },
           {
             "id": "a2",
-            "text": "Chị"
+            "text": "{{Gọi}}"
           }
         ],
-        "result": "Tất nhiên là chị! Em chỉ đúng khi đồng ý với chị."
+        "result": "Tất nhiên là {{gọi}}! {{Xưng}} chỉ đúng khi đồng ý với {{gọi}}."
       },
       {
         "id": "q2",
@@ -122,21 +122,23 @@
         "text": "Lần cuối nhé?"
       }
     ],
-    "surprise": "Bắt quả tang! Phạt chị nhận một cái ôm.",
+    "surprise": "Bắt quả tang! Phạt {{gọi}} nhận một cái ôm.",
     "award": "Chính thức là người đáng yêu nhất vũ trụ!"
   },
   "secrets": {
-    "heart": "Em thương chị thêm ba lần nữa!",
+    "heart": "Thêm ba lần chạm, thêm ba lần thương!",
     "joke": "Thỏ chỉ làm việc khi được trả bằng cà rốt.",
-    "code": "Chị tìm thấy mật mã của các vì sao!",
+    "code": "Đã tìm thấy mật mã của các vì sao!",
     "compliments": [
       {
         "id": "e1",
-        "text": "Nụ cười của chị làm cả trời bừng sáng!"
+        "text": "Nụ cười của {{gọi}} làm cả trời bừng sáng!"
       }
     ]
   },
   "settings": {
+    "senderPronoun": "em",
+    "recipientPronoun": "chị",
     "timezone": "Asia/Ho_Chi_Minh",
     "theme": "Hồng",
     "music": "",

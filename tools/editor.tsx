@@ -3,7 +3,13 @@ import { Recorder } from "./Recorder";
 import { useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { Story } from "../src/Story";
-import { refs, validate, type Data } from "../src/schema";
+import {
+  addressLimit,
+  greetingLimit,
+  refs,
+  validate,
+  type Data,
+} from "../src/schema";
 import {
   random,
   encode,
@@ -16,6 +22,7 @@ import {
 } from "../src/vault";
 import { archive, restore } from "./archive";
 import { image, decode } from "./media";
+import { address, addressText } from "../src/address";
 import sample from "./sample.json";
 
 import "./studio.css";
@@ -66,6 +73,8 @@ const labels: Record<string, string> = {
   theme: "Tông màu",
   motion: "Chuyển động",
   music: "Nhạc nền",
+  senderPronoun: "Cách người gửi tự xưng",
+  recipientPronoun: "Cách người gửi gọi người nhận",
   bonus: "Quà thêm",
   room: "Phòng quà",
   clock: "Đếm thời gian",
@@ -255,7 +264,12 @@ function Studio() {
     if (typeof v === "object")
       return (
         <div key={k}>
-          {Object.entries(v).map(([name, x]) => field(x, [...path, name]))}
+          {Object.entries(v).map(([name, x]) =>
+            k === "settings" &&
+            ["senderPronoun", "recipientPronoun"].includes(name)
+              ? null
+              : field(x, [...path, name]),
+          )}
         </div>
       );
     if (["image", "voice", "music"].includes(k)) {
@@ -282,6 +296,12 @@ function Studio() {
                 });
             }}
           />
+          {k === "music" && (
+            <p>
+              Chọn MP3 hoặc WAV tối đa 20 MiB. Nhạc được mã hóa cùng quà. MP3
+              128 kbps giúp giảm thời gian tải.
+            </p>
+          )}
           {k === "voice" && (
             <Recorder
               save={(bytes) => {
@@ -362,9 +382,30 @@ function Studio() {
         ) : (
           <textarea
             value={v}
-            rows={k === "body" ? 15 : 2}
+            aria-label={label}
+            rows={k === "body" ? 15 : k === "greeting" ? 7 : 2}
+            maxLength={
+              k === "greeting"
+                ? Math.max(greetingLimit, v.length)
+                : ["senderPronoun", "recipientPronoun"].includes(k)
+                  ? addressLimit
+                  : undefined
+            }
             onChange={(e) => change(e.target.value)}
           />
+        )}
+        {k === "greeting" && (
+          <span className="greeting-help">
+            <span>
+              {v.length} / {greetingLimit} ký tự
+            </span>
+            <span>{"Dùng {{xưng}} và {{gọi}} theo Cài đặt."}</span>
+            {v && (
+              <span className="greeting-preview">
+                {addressText(v, address(d))}
+              </span>
+            )}
+          </span>
         )}
       </label>
     );
@@ -502,6 +543,29 @@ function Studio() {
                 />
               </label>
             </div>
+          )}
+          {section === "settings" && (
+            <fieldset>
+              <legend>Danh xưng</legend>
+              {field(d.settings.senderPronoun, ["settings", "senderPronoun"])}
+              {field(d.settings.recipientPronoun, [
+                "settings",
+                "recipientPronoun",
+              ])}
+              <p>
+                Ví dụ:{" "}
+                {addressText(
+                  "{{Xưng}} chúc {{gọi}} một ngày thật vui!",
+                  address(d),
+                )}
+              </p>
+              <p>
+                Dùng <code>{"{{xưng}}"}</code> và <code>{"{{gọi}}"}</code> trong
+                lời nhắn để chèn danh xưng. Nếu để trống, trang dùng tên người
+                gửi hoặc người nhận tương ứng. Bạn có thể viết hoa chữ đầu bằng{" "}
+                <code>{"{{Xưng}}"}</code> và <code>{"{{Gọi}}"}</code>.
+              </p>
+            </fieldset>
           )}
           {field(d[section as keyof Data], [section])}
           <h2>Lưu và xuất</h2>

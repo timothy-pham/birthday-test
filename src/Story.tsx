@@ -8,6 +8,7 @@ import {
   useState,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
 } from "react";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
@@ -25,6 +26,7 @@ import { Sky, Bunny, Stationery, Sticker } from "./Art";
 import { Gallery, AudioBar } from "./Media";
 import { Games } from "./Games";
 import type { Data } from "./schema";
+import { address, resolveAddress } from "./address";
 import type { Bytes } from "./vault";
 export type Session = {
   data: Data;
@@ -59,7 +61,7 @@ function add<T>(list: T[], item: T) {
   return [...new Set([...list, item])];
 }
 export function Story({
-  book,
+  book: source,
   lock,
   music,
 }: {
@@ -67,6 +69,11 @@ export function Story({
   book: Session;
   lock: () => void;
 }) {
+  const book = useMemo(
+    () => ({ ...source, data: resolveAddress(source.data) }),
+    [source],
+  );
+  const { Sender, recipient } = address(book.data);
   const d = book.data,
     b = d.birthday,
     s = d.secrets,
@@ -310,7 +317,9 @@ export function Story({
                   <Bunny open={opening} />
                 </button>
                 <h1>Suỵt…</h1>
-                <p>Em có điều đặc biệt dành riêng cho chị.</p>
+                <p>
+                  {Sender} có điều đặc biệt dành riêng cho {recipient}.
+                </p>
                 <button className="primary" onClick={() => fold(true)}>
                   Mở điều bất ngờ <Heart />
                 </button>
@@ -336,11 +345,20 @@ export function Story({
                 <Sticker name="balloons" />
                 <Sticker name="balloons" />
               </div>
-              <h1>
-                {b.greeting}
-                <br />
-                <em>{b.recipient}!</em>
-              </h1>
+              {b.greeting.length <= 60 && !b.greeting.includes("\n") ? (
+                <h1>
+                  {b.greeting}
+                  <br />
+                  <em>{b.recipient}!</em>
+                </h1>
+              ) : (
+                <div className="birthday-greeting">
+                  <h1>
+                    <em>{b.recipient}!</em>
+                  </h1>
+                  <p>{b.greeting}</p>
+                </div>
+              )}
               <button
                 className={"cake " + (opened ? "out" : "")}
                 disabled={opened}
@@ -407,9 +425,9 @@ export function Story({
                   aria-label="Bóc thư"
                   onClick={() => fold(true)}
                 >
-                  <Stationery open={opening} />
+                  <Stationery open={opening} recipient={recipient} />
                 </button>
-                <h1>Lá thư cho chị</h1>
+                <h1>Lá thư cho {recipient}</h1>
                 <button className="primary" onClick={() => fold(true)}>
                   Mở thư
                 </button>

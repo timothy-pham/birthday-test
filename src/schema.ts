@@ -6,6 +6,8 @@ const date = z.union([z.literal(""), z.iso.date()]);
 const item = z.object({ id }),
   note = item.extend({ text: required }),
   notes = z.array(note);
+export const greetingLimit = 1000;
+export const addressLimit = 60;
 export const schema = z
   .strictObject({
     version: z.literal(1),
@@ -64,6 +66,8 @@ export const schema = z
       }),
       theme: z.enum(["Hồng", "Tím"]),
       music: str,
+      senderPronoun: z.string().trim().max(addressLimit).default(""),
+      recipientPronoun: z.string().trim().max(addressLimit).default(""),
       motion: z.boolean(),
       sky: z
         .object({

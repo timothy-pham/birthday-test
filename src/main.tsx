@@ -71,11 +71,11 @@ function App() {
             <div className="gateInner">
               <Bunny open={busy} />
               <h1>
-                Có thư cho <em>chị!</em>
+                Có một <em>lá thư!</em>
               </h1>
               <p>
                 {__DEMO__
-                  ? "Chị nhập mật khẩu bất kỳ để xem bản mẫu nhé."
+                  ? "Nhập mật khẩu bất kỳ để xem bản mẫu nhé."
                   : "Nhập mật khẩu bí mật của chúng mình nhé."}
               </p>
               <form
@@ -88,7 +88,7 @@ function App() {
                   ) as HTMLInputElement;
                   if (busy) return;
                   if (!input.value) {
-                    warn("Chị nhập mật khẩu trước nhé.");
+                    warn("Nhập mật khẩu trước nhé.");
                     input.focus();
                     return;
                   }

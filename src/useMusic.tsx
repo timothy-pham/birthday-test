@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Music, Pause } from "lucide-react";
+import { Music, Pause, RotateCw } from "lucide-react";
 import { useFile } from "./Media";
 import { setSound } from "./sound";
 import type { Session } from "./Story";
@@ -13,9 +13,14 @@ export function useMusic(book?: Session) {
   const pending = useRef(false);
   enabledRef.current = enabled;
   const id = book?.data.settings.music ?? "";
-  const { url } = useFile(book, id);
-  const src =
-    id && url && url !== "!" ? url : import.meta.env.BASE_URL + "melody.mp3";
+  const { url, reload } = useFile(book, id);
+  const loading = !!id && !url;
+  const failed = !!id && url === "!";
+  const src = id
+    ? loading || failed
+      ? undefined
+      : url
+    : import.meta.env.BASE_URL + "melody.mp3";
   useEffect(() => {
     const a = audio.current!;
     a.volume = volume;
@@ -24,7 +29,13 @@ export function useMusic(book?: Session) {
   useEffect(() => () => setSound(false, 0), []);
   const start = useCallback(() => {
     const a = audio.current;
-    if (!a || !enabledRef.current || !a.paused || pending.current) return;
+    if (
+      !a?.getAttribute("src") ||
+      !enabledRef.current ||
+      !a.paused ||
+      pending.current
+    )
+      return;
     pending.current = true;
     void a
       .play()
@@ -45,7 +56,7 @@ export function useMusic(book?: Session) {
   useEffect(() => {
     const a = audio.current!;
     pending.current = false;
-    if (!enabled) {
+    if (!enabled || !src) {
       a.pause();
       mark(false);
       return;
@@ -67,7 +78,7 @@ export function useMusic(book?: Session) {
     start,
     element: (
       <audio
-        autoPlay
+        autoPlay={enabled}
         loop
         playsInline
         preload="auto"
@@ -80,8 +91,18 @@ export function useMusic(book?: Session) {
     controls: (
       <span className="music">
         <button
-          aria-label={playing ? "Tạm dừng nhạc" : "Phát nhạc"}
+          disabled={loading}
+          aria-label={
+            loading
+              ? "Đang tải nhạc"
+              : failed
+                ? "Thử tải lại nhạc"
+                : playing
+                  ? "Tạm dừng nhạc"
+                  : "Phát nhạc"
+          }
           onClick={() => {
+            if (failed) return reload();
             if (playing) {
               enabledRef.current = false;
               enable(false);
@@ -94,7 +115,15 @@ export function useMusic(book?: Session) {
             }
           }}
         >
-          {playing ? <Pause /> : <Music />}
+          {loading ? (
+            "Đang tải…"
+          ) : failed ? (
+            <RotateCw />
+          ) : playing ? (
+            <Pause />
+          ) : (
+            <Music />
+          )}
         </button>
         {playing && book && (
           <input

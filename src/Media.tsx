@@ -1,3 +1,4 @@
+import { address } from "./address";
 import { play, setSound } from "./sound";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -123,7 +124,8 @@ export function AudioBar({
         }}
       >
         {on && url !== "!" ? <Pause /> : voice ? <CassetteTape /> : <Music />}
-        {voice && (on ? "Tạm dừng" : "Bấm để nghe em kể")}
+        {voice &&
+          (on ? "Tạm dừng" : `Bấm để nghe ${address(book.data).sender} kể`)}
       </button>
       {on && (
         <input

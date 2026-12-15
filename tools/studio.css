@@ -90,3 +90,26 @@
     padding: 7px;
   }
 }
+
+.studio textarea {
+  line-height: 1.55;
+  resize: vertical;
+}
+.greeting-help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+.greeting-preview {
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-inline-start: 3px solid #e3babc;
+  padding: 0.6rem 1rem;
+  line-height: 1.65;
+  font-size: 1rem;
+  text-align: start;
+}

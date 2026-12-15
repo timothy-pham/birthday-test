@@ -819,3 +819,20 @@ dialog .photo .scene,
     top: 30%;
   }
 }
+
+.birthday-greeting {
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 42rem);
+  min-width: 0;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.birthday-greeting p {
+  text-align: start;
+  white-space: pre-wrap;
+  text-wrap: pretty;
+  padding-inline: clamp(0.25rem, 3vw, 1.5rem);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  line-height: 1.65;
+}

@@ -1,3 +1,4 @@
+import { address } from "./address";
 import { Sticker } from "./Art";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { X, Send, RotateCcw } from "lucide-react";
@@ -147,6 +148,7 @@ export function Finale({
     settings: { sky },
     memories,
   } = book.data;
+  const { recipient, Recipient } = address(book.data);
   const [message, say] = useState(""),
     [flying, fly] = useState(false),
     [wish, write] = useState("");
@@ -195,15 +197,15 @@ export function Finale({
               </div>
             ))}
           </div>
-          <button onClick={restart}>
-            <RotateCcw />
-            Xem lại chuyện đôi mình
-          </button>
           {book.data.bonus.room && (
             <button className="primary" onClick={bonus}>
               Phòng quà
             </button>
           )}
+          <button onClick={restart}>
+            <RotateCcw />
+            Xem lại chuyện đôi mình
+          </button>
         </>
       ) : (
         <>
@@ -257,16 +259,18 @@ export function Finale({
             <label className="wish-paper">
               Gửi điều ước lên trời
               <textarea
-                aria-label="Điều ước của chị"
+                aria-label={`Điều ước của ${recipient}`}
                 autoComplete="off"
                 spellCheck={false}
                 maxLength={500}
                 value={wish}
                 onChange={(e) => write(e.target.value)}
-                placeholder="Chị ước rằng…"
+                placeholder={`${Recipient} ước rằng…`}
                 disabled={flying}
               />
-              <span>Chỉ chị biết thôi. Điều ước không được gửi đi.</span>
+              <span>
+                Chỉ {recipient} biết thôi. Điều ước không được gửi đi.
+              </span>
             </label>
             {flying && <Lantern hero />}
           </div>

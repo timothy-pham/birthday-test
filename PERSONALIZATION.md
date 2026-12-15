@@ -10,6 +10,10 @@
 6. **Quà thêm** mặc định tắt. Điền lời chứng nhận để bật tải PNG sau bốn trò. Bật phòng quà để hiện lối vào sau điều ước. Bật riêng bộ sưu tập và đồng hồ, thêm từng lý do, thư theo dịp hoặc phiếu quà. Xóa hết mục để tắt từng nhóm. Phiếu chỉ đánh dấu trong phiên.
 7. Dùng **Xem trước** để thử trực tiếp. Đóng xem trước bằng nút khóa. Hoàn tác giữ tối đa 25 bước trong bộ nhớ. Mục không hợp lệ sẽ ngăn xuất. Hãy kiểm tra mọi trang, đọc hết thư, thử màn hình nhỏ và nghe cả hai loại âm thanh.
 
+Trong **Cài đặt**, điền cách người gửi tự xưng và cách gọi người nhận. Ví dụ, đặt «anh» và «em», rồi viết `{{Xưng}} chúc {{gọi}} một sinh nhật thật vui!` trong lời chúc. Mẫu này dùng được trong lời mời, thư, kỷ niệm, trò chơi và các lời nhắn khác. Các đoạn đã viết bằng chữ thường giữ nguyên cho tới khi bạn thay bằng mẫu.
+
+Ô **Sinh nhật → Lời chúc mừng** nhận tối đa 1.000 ký tự khi soạn mới và giữ các đoạn xuống dòng trên trang bữa tiệc.
+
 Trong thư và phần ảnh, có thể thu lời nhắn tối đa 60 giây trên máy hoặc chọn tệp có sẵn. Cho phép micrô khi thu. Nghe thử rồi xuất lại gói. Nếu không gắn tệp, người xem sẽ không thấy nút nghe. Điều ước ở chương cuối chỉ nằm trong bộ nhớ của trang.
 
 ## Tệp và bản sao

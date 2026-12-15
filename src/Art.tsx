@@ -109,11 +109,17 @@ export function Bunny({ open = false }: { open?: boolean }) {
     </span>
   );
 }
-export function Stationery({ open }: { open: boolean }) {
+export function Stationery({
+  open,
+  recipient,
+}: {
+  open: boolean;
+  recipient: string;
+}) {
   return (
     <span aria-hidden="true" className={"stationery " + (open ? "unfold" : "")}>
       <span className="letter-card">
-        Dành riêng cho chị
+        Dành riêng cho {recipient}
         <br />♡
       </span>
       <Sticker name="letter" />

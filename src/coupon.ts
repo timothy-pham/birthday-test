@@ -11,6 +11,7 @@ async function artwork(url: string) {
 export async function downloadCoupon(
   b: Data["birthday"],
   gift: Data["bonus"]["coupons"][number],
+  recipient: string,
 ) {
   const [rabbit, stickers] = await Promise.all([
     artwork(bunny),
@@ -97,7 +98,7 @@ export async function downloadCoupon(
   g.textAlign = "center";
   g.fillStyle = accent;
   g.font = script;
-  g.fillText("Tặng chị " + b.recipient, 750, 441, 1230);
+  g.fillText("Tặng " + b.recipient, 750, 441, 1230);
   let y = 555;
   g.font = title;
   for (const line of heading) {
@@ -117,7 +118,7 @@ export async function downloadCoupon(
   stamp(7, 685, y - 45, 130);
   g.font = script;
   g.fillStyle = accent;
-  g.fillText("Thương chị, " + b.sender, 750, y + 164, 1200);
+  g.fillText("Thương " + recipient + ", " + b.sender, 750, y + 164, 1200);
   g.font = 'bold 26px "Nunito Variable"';
   g.fillText("O U R   L I T T L E   U N I V E R S E", 750, y + 229);
   const link = document.createElement("a");

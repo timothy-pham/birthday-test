@@ -112,12 +112,12 @@ export async function pack(data: Data, files: Files, password: string) {
 }
 export async function unlock(
   password: string,
-  read: (name: string) => Promise<Bytes>,
+  read: (name: string, music?: boolean) => Promise<Bytes>,
 ) {
   const h = header.parse(parse(await read("v1.json")));
   const key = await derive(password, h);
-  async function open(name: string) {
-    const b = await read(name);
+  async function open(name: string, music = false) {
+    const b = await read(name, music);
     if (
       b.length < 29 ||
       b.length > (name === "book.bin" ? 2000000 : limit) + 28
@@ -144,17 +144,20 @@ export async function unlock(
   return {
     data: d,
     version: h.salt,
-    load: (id: string) => open(assets[id] + ".bin"),
+    load: (id: string) => open(assets[id] + ".bin", id === d.settings.music),
   };
 }
 export function reader(signal: AbortSignal) {
-  return async (name: string) => {
+  return async (name: string, music = false) => {
     for (let i = 0; ; i++) {
       try {
         const res = await fetch(
           import.meta.env.BASE_URL + "encrypted/" + name,
           {
-            signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
+            signal: AbortSignal.any([
+              signal,
+              AbortSignal.timeout(music ? 60000 : 12000),
+            ]),
             cache: "no-store",
           },
         );

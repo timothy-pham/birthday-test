@@ -9,7 +9,7 @@
 
 ## Phiên và máy soạn
 
-Trang phát hành cần HTTPS. Máy chủ phát triển dùng địa chỉ vòng lặp trên máy cá nhân. Chỉ sau khi gửi mật khẩu mới tải thông số và bản mã. Giới hạn kích thước, tham số cố định, tối đa hai lần tải mỗi yêu cầu, mỗi lần tối đa 12 giây. Ảnh được tải theo vùng nhìn thấy. Nút khóa hủy yêu cầu mạng, gỡ giao diện và âm thanh, thu hồi URL tạm. Web Crypto đang tính có thể chạy đến hết, kết quả bị bỏ qua. Không bảo đảm xóa vật lý khỏi bộ nhớ. Tải lại cần mở khóa lại.
+Trang phát hành cần HTTPS. Máy chủ phát triển dùng địa chỉ vòng lặp trên máy cá nhân. Chỉ sau khi gửi mật khẩu mới tải thông số và bản mã. Giới hạn kích thước, tham số cố định, tối đa hai lần tải mỗi yêu cầu, mỗi lần tối đa 60 giây với nhạc nền và 12 giây với tệp khác. Ảnh được tải theo vùng nhìn thấy. Nút khóa hủy yêu cầu mạng, gỡ giao diện và âm thanh, thu hồi URL tạm. Web Crypto đang tính có thể chạy đến hết, kết quả bị bỏ qua. Không bảo đảm xóa vật lý khỏi bộ nhớ. Tải lại cần mở khóa lại.
 
 Chỉ lưu tiến trình không chứa văn bản riêng trong localStorage theo muối phiên bản, gồm chỉ số chương, các chương đã xem, mã trò chơi và loại bí mật đã tìm. Trình soạn và xem trước không tự ghi bản nháp. Tắt tiện ích không đáng tin cậy và không dùng máy chung. Giữ tệp gốc trong private-content được Git bỏ qua. Không dán nội dung cá nhân vào mã nguồn, biến môi trường phía trình duyệt, bản mẫu, lịch sử lệnh hay báo lỗi. Không chia sẻ máy chủ phát triển. Không dùng trình soạn trên trang công cộng.
 

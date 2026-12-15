@@ -1,3 +1,4 @@
+import { address } from "./address";
 import { downloadCoupon } from "./coupon";
 import { Sticker } from "./Art";
 import { Scratch } from "./Scratch";
@@ -12,6 +13,7 @@ export default function Bonus({
   book: Session;
   eggs: string[];
 }) {
+  const { sender, recipient, Recipient } = address(book.data);
   const { birthday: b, settings, bonus } = book.data;
   const [busy, pending] = useState(""),
     [failed, fail] = useState("");
@@ -44,7 +46,7 @@ export default function Bonus({
       )}
       {bonus.collect && (
         <p>
-          Bộ sưu tập của chị　
+          Bộ sưu tập của {recipient}　
           {eggs.length
             ? eggs.map((k) => (
                 <Sticker
@@ -67,7 +69,9 @@ export default function Bonus({
       )}
       {bonus.reasons.map((a, i) => (
         <details key={a.id} className="note">
-          <summary>♡ Lý do em yêu chị thứ {i + 1}</summary>
+          <summary>
+            ♡ Lý do {sender} yêu {recipient} thứ {i + 1}
+          </summary>
           {a.text}
         </details>
       ))}
@@ -93,7 +97,7 @@ export default function Bonus({
                 pending(a.id);
                 fail("");
                 try {
-                  await downloadCoupon(b, a);
+                  await downloadCoupon(b, a, recipient);
                   set((prev) => (prev.includes(a.id) ? prev : [...prev, a.id]));
                 } catch {
                   fail(a.id);
@@ -109,7 +113,9 @@ export default function Bonus({
                   : "Dùng phiếu"}
             </button>
             {failed === a.id && (
-              <p role="alert">Chưa tạo được ảnh phiếu. Chị thử lại nhé.</p>
+              <p role="alert">
+                Chưa tạo được ảnh phiếu. {Recipient} thử lại nhé.
+              </p>
             )}
             {used.includes(a.id) && (
               <div>
