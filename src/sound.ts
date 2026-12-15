@@ -1,5 +1,8 @@
-import { Howl } from "howler";
+import { Howl, Howler } from "howler";
 import fx from "./assets/foley.mp3";
+// The music button is already a user gesture. Avoid retrying audio unlock
+// on every keyboard/touch event when the device has no working audio output.
+Howler.autoUnlock = false;
 let sound: Howl | undefined;
 export function setSound(on: boolean, volume: number) {
   if (!on) {
@@ -7,6 +10,7 @@ export function setSound(on: boolean, volume: number) {
     sound = undefined;
     return;
   }
+  const starting = !sound;
   sound ??= new Howl({
     src: [fx],
     sprite: {
@@ -18,11 +22,14 @@ export function setSound(on: boolean, volume: number) {
       spark: [5000, 465],
     },
   });
+  if (starting && Howler.ctx?.state === "suspended")
+    void Howler.ctx.resume().catch(() => {});
   sound.volume(Math.min(1, volume * 1.25));
 }
 export function play(
   name: "wax" | "wind" | "shutter" | "pen" | "pop" | "spark",
 ) {
+  if (Howler.ctx?.state === "suspended") return;
   sound?.play(name);
 }
 export function touch(ms = 10) {
