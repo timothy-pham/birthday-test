@@ -1,0 +1,65 @@
+import { readdir, readFile, lstat } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { header, limit } from "../src/vault.ts";
+async function audit(dir: string) {
+  const files = await readdir(dir, { recursive: true });
+  for (const name of files) {
+    const path = dir + "/" + name,
+      stat = await lstat(path);
+    if (stat.isSymbolicLink()) throw Error();
+    if (
+      stat.isDirectory() &&
+      (name === "encrypted" || (dir === "dist" && name === "assets"))
+    )
+      continue;
+    const b = await readFile(path);
+    if (
+      name === "melody.mp3" &&
+      createHash("sha256").update(b).digest("hex") ===
+        "6c9d80df65fb4b0f9c5dd823f2370c15e1424e79db9c6e2a8d0ecefa2e3b2cc1"
+    )
+      continue;
+    if (name === "encrypted/v1.json" && b.length < 200) {
+      header.parse(JSON.parse(b.toString()));
+      continue;
+    }
+    if (
+      /^encrypted\/(book|[a-f0-9]{32})\.bin$/.test(name) &&
+      b.length >= 29 &&
+      b.length <= (name.endsWith("/book.bin") ? 2000000 : limit) + 28
+    ) {
+      if (!b.toString("utf8", 0, 1024).includes("�")) throw Error();
+      if (
+        ["RIFF", "ID3", "OggS", "\x89PNG", "\xff\xd8"].some(
+          (m) => b.toString("latin1", 0, m.length) === m,
+        )
+      )
+        throw Error();
+      continue;
+    }
+    if (
+      dir === "dist" &&
+      (name === "index.html" || /^assets\/[\w.-]+\.(css|js|woff2)$/.test(name))
+    ) {
+      if (
+        !name.endsWith("woff2") &&
+        /Xưởng quà nhỏ|Thả hoặc chọn nhiều ảnh|Thêm câu chuyện của hai đứa|OLU_PRIVATE_CANARY|private-content\//.test(
+          b.toString(),
+        )
+      )
+        throw Error();
+      continue;
+    }
+    throw Error();
+  }
+  if (
+    files.some((n) => n.startsWith("encrypted/")) &&
+    (!files.includes("encrypted/book.bin") ||
+      !files.includes("encrypted/v1.json"))
+  )
+    throw Error();
+}
+audit(process.argv[2]).catch(() => {
+  console.error("Có tệp ngoài danh sách cho phép hoặc gói không hợp lệ.");
+  process.exitCode = 1;
+});

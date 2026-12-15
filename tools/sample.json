@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "birthday": {
+    "recipient": "Em bé",
+    "sender": "Anh",
+    "birth": "",
+    "since": "",
+    "invitation": "Mời em đến dự một bữa tiệc nhỏ giữa những vì sao.\nKhách mời duy nhất là em!",
+    "greeting": "Chúc mừng sinh nhật,",
+    "wish": "Nhắm mắt lại và ước một điều nhé, em yêu!",
+    "final": "Giữa cả vũ trụ bao la, anh thật vui vì mình đã gặp nhau.",
+    "stars": [
+      { "id": "s1", "text": "Mong em luôn ngủ ngon." },
+      { "id": "s2", "text": "Mong em được làm điều mình thích." },
+      { "id": "s3", "text": "Mong mỗi ngày đều có một lý do để cười." }
+    ]
+  },
+  "memories": [
+    {
+      "id": "m1",
+      "image": "",
+      "thumb": "",
+      "date": "",
+      "title": "Một chiều bên biển",
+      "caption": "Gió mang lời nhắn",
+      "description": "Thêm câu chuyện của hai đứa ở đây nhé.",
+      "secret": "Có một trái tim bé xíu giấu trong sóng đấy!"
+    },
+    {
+      "id": "m2",
+      "image": "",
+      "thumb": "",
+      "date": "",
+      "title": "Ngày đầy nắng",
+      "caption": "Một chút dịu dàng",
+      "description": "Viết về một ngày em muốn nhớ mãi.",
+      "secret": ""
+    },
+    {
+      "id": "m3",
+      "image": "",
+      "thumb": "",
+      "date": "",
+      "title": "Dưới trời sao",
+      "caption": "Hai đứa và bầu trời",
+      "description": "Một khoảng trống dành cho kỷ niệm của mình.",
+      "secret": ""
+    }
+  ],
+  "letter": {
+    "body": "Gửi người anh thương nhất,\n\nChúc mừng sinh nhật em!\nCảm ơn em vì những nụ cười, những phút ngốc nghếch và cả những lần mình giận nhau tí xíu.\n\nAnh chưa biết mai này ra sao, chỉ mong chúng mình còn thật nhiều ngày cùng nhau viết tiếp cuốn sổ này.\n\nTuổi mới, chúc em bình an, được đi thật xa và luôn có một nơi ấm áp để trở về.\n\nAnh thương em nhiều hơn tất cả những vì sao trong vũ trụ nhỏ này.",
+    "signature": "Thương em,",
+    "voice": ""
+  },
+  "games": {
+    "choices": [
+      { "id": "c1", "text": "Em" },
+      { "id": "c2", "text": "Anh" }
+    ],
+    "cute": "Máy chấm điểm đã kiểm tra lại ba lần. Vẫn là em!",
+    "threshold": 5,
+    "low": "Tim còn lại anh giữ hộ nhé!",
+    "high": "Em bắt được cả tim anh rồi!",
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "Khi hai đứa cãi nhau, ai luôn đúng?",
+        "answers": [
+          { "id": "a1", "text": "Anh" },
+          { "id": "a2", "text": "Em" }
+        ],
+        "result": "Tất nhiên là em! Anh chỉ đúng khi đồng ý với em."
+      },
+      {
+        "id": "q2",
+        "question": "Một ngày cần bao nhiêu cái ôm?",
+        "answers": [
+          { "id": "a3", "text": "Một cái" },
+          { "id": "a4", "text": "Mười cái" }
+        ],
+        "result": "Câu hỏi mẹo! Ôm bao nhiêu cũng chưa đủ."
+      }
+    ],
+    "buttons": [
+      { "id": "b1", "text": "Đừng bấm!" },
+      { "id": "b2", "text": "Ơ, đã bảo mà!" },
+      { "id": "b3", "text": "Lần cuối nhé?" }
+    ],
+    "surprise": "Bắt quả tang! Phạt em nhận một cái ôm.",
+    "award": "Chính thức là người đáng yêu nhất vũ trụ!"
+  },
+  "secrets": {
+    "heart": "Anh thương em thêm ba lần nữa!",
+    "joke": "Thỏ chỉ làm việc khi được trả bằng cà rốt.",
+    "code": "Em tìm thấy mật mã của các vì sao!",
+    "compliments": [
+      { "id": "e1", "text": "Nụ cười của em làm cả trời bừng sáng!" }
+    ]
+  },
+  "settings": {
+    "timezone": "Asia/Ho_Chi_Minh",
+    "theme": "Hồng",
+    "music": "",
+    "motion": true
+  },
+  "bonus": {
+    "room": false,
+    "clock": false,
+    "collect": false,
+    "certificate": "",
+    "reasons": [],
+    "letters": [],
+    "coupons": []
+  }
+}

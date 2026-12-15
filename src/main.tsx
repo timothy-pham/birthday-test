@@ -1,0 +1,161 @@
+import { Component, useRef, useState, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Eye,
+  EyeOff,
+  KeyRound,
+  LockKeyhole,
+  ArrowRight,
+  Orbit,
+} from "lucide-react";
+import { Bunny, Sky } from "./Art";
+import { reader, unlock } from "./vault";
+import { validate } from "./schema";
+import { Story, type Session } from "./Story";
+import "./style.css";
+declare const __DEMO__: boolean;
+class Boundary extends Component<{ children: ReactNode }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <main>
+        Cuốn sổ gặp trục trặc.{" "}
+        <button onClick={() => location.reload()}>Mở lại từ đầu</button>
+      </main>
+    ) : (
+      this.props.children
+    );
+  }
+}
+function App() {
+  const [book, set] = useState<Session>(),
+    [visible, show] = useState(false),
+    [busy, wait] = useState(false),
+    [error, warn] = useState("");
+  const job = useRef<AbortController | null>(null);
+  function lock() {
+    job.current?.abort();
+    wait(false);
+    set(undefined);
+    show(false);
+    warn("");
+  }
+  if (book) return <Story book={book} lock={lock} />;
+  return (
+    <div className="gate">
+      <Sky />
+      <header>
+        <span className="brand">
+          <Orbit /> Our Little Universe
+        </span>
+        {__DEMO__ && <small>Bản minh họa</small>}
+      </header>
+      <main>
+        <div className="gateInner">
+          <Bunny open={busy} />
+          <h1>
+            Có thư cho <em>em!</em>
+          </h1>
+          <p>
+            {__DEMO__
+              ? "Nhập mật khẩu bất kỳ để xem bản mẫu nhé."
+              : "Nhập mật khẩu bí mật của chúng mình nhé."}
+          </p>
+          <form
+            noValidate
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const input = e.currentTarget.elements.namedItem(
+                "pass",
+              ) as HTMLInputElement;
+              if (busy) return;
+              if (!input.value) {
+                warn("Em nhập mật khẩu trước nhé.");
+                input.focus();
+                return;
+              }
+              const c = (job.current = new AbortController());
+              wait(true);
+              warn("");
+              try {
+                if (
+                  !window.isSecureContext ||
+                  !crypto.subtle ||
+                  !AbortSignal.any
+                )
+                  throw Error("Hãy mở bằng HTTPS trên trình duyệt mới nhé.");
+                const result: Session = __DEMO__
+                  ? {
+                      data: validate(
+                        (await import("../tools/sample.json")).default,
+                      ),
+                      version: "sample",
+                      demo: true,
+                      load: async () => {
+                        throw Error();
+                      },
+                    }
+                  : await unlock(input.value, reader(c.signal));
+                input.value = "";
+                await new Promise((r) => setTimeout(r, 600));
+                if (!c.signal.aborted) set(result);
+              } catch (err) {
+                if (!c.signal.aborted) {
+                  warn(
+                    err instanceof Error &&
+                      /^(Không tải|Hãy mở)/.test(err.message)
+                      ? err.message
+                      : "Chưa mở được thư. Kiểm tra mật khẩu hoặc gói quà nhé.",
+                  );
+                  wait(false);
+                }
+              }
+            }}
+          >
+            <label>
+              <KeyRound size={20} />
+              <input
+                name="pass"
+                aria-label="Mật khẩu"
+                type={visible ? "text" : "password"}
+                placeholder="Mật khẩu bí mật"
+                autoComplete="off"
+                required
+                disabled={busy}
+                maxLength={1024}
+              />
+              <button
+                type="button"
+                aria-label={visible ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                onClick={() => show(!visible)}
+              >
+                {visible ? <EyeOff /> : <Eye />}
+              </button>
+            </label>
+            {error && <p role="alert">{error}</p>}
+            {busy ? (
+              <button key="cancel" type="button" onClick={lock}>
+                Đang mở khóa… Hủy
+              </button>
+            ) : (
+              <button className="primary">
+                <LockKeyhole size={18} />
+                Mở khóa món quà
+                <ArrowRight size={19} />
+              </button>
+            )}
+          </form>
+        </div>
+      </main>
+      <footer>✦　♡　✦</footer>
+    </div>
+  );
+}
+createRoot(document.getElementById("root")!).render(
+  <Boundary>
+    <App />
+  </Boundary>,
+);

@@ -1,0 +1,92 @@
+.studio {
+  max-width: 860px;
+  margin: auto;
+  padding: 22px;
+  font-size: 16px;
+}
+.studio h1 {
+  font-size: 37px;
+}
+.studio h2 {
+  font-size: 25px;
+}
+.studio button {
+  margin: 5px;
+  padding: 9px 14px;
+}
+.studio fieldset,
+.studio details,
+.drop {
+  border: 1px solid #e3babc;
+  border-radius: 14px;
+  margin: 15px 0;
+  padding: 14px;
+  min-width: 0;
+}
+.studio summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.studio label {
+  display: block;
+  margin: 10px 0;
+}
+.studio textarea,
+.studio input:not([type="checkbox"]),
+.studio select {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #e0bcc7;
+  border-radius: 8px;
+  background: white;
+}
+.studio [role="status"] {
+  position: sticky;
+  top: 0;
+  background: #ffe0e6;
+  padding: 12px;
+  z-index: 4;
+}
+.studio img,
+.studio audio {
+  max-width: 100%;
+  max-height: 240px;
+  display: block;
+  margin: 10px auto;
+}
+.split {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(320px, 40%) 1fr;
+  gap: 15px;
+}
+.preview {
+  height: 96vh;
+  overflow: auto;
+  position: sticky;
+  top: 2vh;
+  transform: translateZ(0);
+  border-radius: 18px;
+}
+.preview .sky {
+  position: absolute;
+}
+@media (max-width: 850px) {
+  .split {
+    display: flex;
+    flex-direction: column;
+  }
+  .preview {
+    order: -1;
+    height: 60vh;
+    position: relative;
+    top: 0;
+  }
+  .studio {
+    padding: 9px;
+  }
+  .studio fieldset {
+    padding: 7px;
+  }
+}

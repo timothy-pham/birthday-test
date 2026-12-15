@@ -1,0 +1,101 @@
+import { useEffect, useState } from "react";
+import { Temporal } from "@js-temporal/polyfill";
+import type { Session } from "./Story";
+import { Photo } from "./Media";
+export default function Bonus({
+  book,
+  eggs,
+}: {
+  book: Session;
+  eggs: string[];
+}) {
+  const { birthday: b, settings, bonus } = book.data;
+  const [now, tick] = useState(() => Date.now()),
+    [used, set] = useState<string[]>([]);
+  useEffect(() => {
+    if (!bonus.clock) return;
+    const timer = setInterval(() => tick(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [bonus.clock]);
+  const time = Temporal.Instant.fromEpochMilliseconds(now).toZonedDateTimeISO(
+    settings.timezone,
+  );
+  const diff =
+    b.since &&
+    Temporal.PlainDate.from(b.since)
+      .toZonedDateTime(settings.timezone)
+      .until(time, { largestUnit: "year" });
+  return (
+    <>
+      <h1>Phòng quà nhỏ</h1>
+      {bonus.clock && diff && diff.sign >= 0 && (
+        <p>
+          Mình đã bên nhau {diff.years} năm, {diff.months} tháng, {diff.days}{" "}
+          ngày
+          <br />
+          {diff.hours} giờ {diff.minutes} phút {diff.seconds} giây
+        </p>
+      )}
+      {bonus.collect && (
+        <p>
+          Bộ sưu tập của em　
+          {eggs
+            .map(
+              (k) =>
+                ({
+                  photo: "📷",
+                  heart: "💗",
+                  joke: "🐇",
+                  code: "🌟",
+                  compliment: "🌷",
+                })[k],
+            )
+            .join(" ") || "…"}
+        </p>
+      )}
+      {bonus.reasons.map((a, i) => (
+        <details key={a.id} className="note">
+          <summary>♡ Lý do anh yêu em thứ {i + 1}</summary>
+          {a.text}
+        </details>
+      ))}
+      {bonus.letters.map((a, i) => (
+        <details key={a.id} className="note">
+          <summary>Mở khi {a.title}</summary>
+          {a.image && <Photo book={book} id={a.image} title={a.title} i={i} />}
+          {a.text}
+        </details>
+      ))}
+      {bonus.coupons.map((a) => (
+        <section
+          key={a.id}
+          className="note"
+          style={{ background: a.color === "Hồng" ? "#ffe2e7" : "#efe1ff" }}
+        >
+          <h2>{a.title}</h2>
+          <p>{a.text}</p>
+          <button
+            onClick={() =>
+              set(
+                used.includes(a.id)
+                  ? used.filter((id) => id !== a.id)
+                  : [...used, a.id],
+              )
+            }
+          >
+            {used.includes(a.id)
+              ? "Đã dùng trong phiên này · Hoàn tác"
+              : "Dùng phiếu"}
+          </button>
+        </section>
+      ))}
+      {!bonus.reasons.length &&
+        !bonus.letters.length &&
+        !bonus.coupons.length &&
+        !bonus.collect &&
+        !(bonus.clock && diff && diff.sign >= 0) && (
+          <p>Hộp quà đang chờ những bất ngờ mới.</p>
+        )}
+    </>
+  );
+}
