@@ -290,7 +290,9 @@ test("bản mẫu tách biệt, màn hình hẹp và thao tác chạm", async ({
         "data-scene",
         "6",
       );
-      await scratchAll(page);
+      await expect(page.locator("dialog .scratch")).toHaveCount(0);
+      await page.getByText("Đọc bí mật của tấm ảnh").tap();
+      await expect(page.locator("dialog details p")).toBeVisible();
       await page.keyboard.press("ArrowRight");
       await expect(page.locator("dialog .scene")).toHaveAttribute(
         "data-scene",

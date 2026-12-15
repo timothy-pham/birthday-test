@@ -1,5 +1,4 @@
 import { play, setSound } from "./sound";
-import { Scratch } from "./Scratch";
 import { useEffect, useRef, useState } from "react";
 import {
   Music,
@@ -361,12 +360,16 @@ export function Gallery({
             {current.caption}
             <p>{current.description}</p>
             {current.secret && (
-              <Scratch
-                key={"scratch-" + current.id}
-                onReveal={() => egg("photo", current.secret)}
+              <details
+                key={current.id}
+                className="note"
+                onToggle={(e) => {
+                  if (e.currentTarget.open) egg("photo", current.secret);
+                }}
               >
+                <summary>Đọc bí mật của tấm ảnh</summary>
                 <p>♡ {current.secret}</p>
-              </Scratch>
+              </details>
             )}
             <button aria-label="Ảnh trước" onClick={() => move(pos - 1)}>
               <ChevronLeft />
