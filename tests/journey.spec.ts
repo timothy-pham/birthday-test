@@ -76,7 +76,7 @@ test("hành trình và khóa", async ({ page, browserName }) => {
   await page.locator(".print").first().click();
   await expect(page.locator("dialog img")).toBeVisible();
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator("dialog h2")).toHaveText(d.memories[1].title);
+  await expect(page.locator("dialog[open] h2")).toHaveText(d.memories[1].title);
   await page.keyboard.press("Escape");
   await click(page, "Đọc thư tình");
   await click(page, "Mở thư");
@@ -84,11 +84,11 @@ test("hành trình và khóa", async ({ page, browserName }) => {
   await click(page, "Mở thư");
   await click(page, "Chơi một chút");
   await click(page, "Ai đáng yêu nhất?");
-  await click(page, "Anh");
+  await click(page, "Chị");
   await click(page, "Chơi lại");
   await click(page, "Em");
   await click(page, "Đố vui");
-  await click(page, "Anh");
+  await click(page, "Chị");
   await click(page, "Câu tiếp");
   await click(page, "Một cái");
   await click(page, "Đừng bấm");
@@ -106,6 +106,11 @@ test("hành trình và khóa", async ({ page, browserName }) => {
   await click(page, "Ngôi sao 1");
   await click(page, "Ước một điều");
   await expect(page.getByText(d.birthday.final)).toBeVisible();
+  await click(page, "Xem lại chuyện đôi mình");
+  await expect(
+    page.getByRole("dialog", { name: "Mình đọc lại từ đầu nhé?" }),
+  ).toBeVisible();
+  await click(page, "Ở lại đây");
   await click(page, "Nhãn thỏ");
   await expect(page.getByRole("status")).toHaveText(d.secrets.joke);
   for (let i = 0; i < 3; i++) await click(page, "Trái tim");
@@ -130,6 +135,10 @@ test("hành trình và khóa", async ({ page, browserName }) => {
   await page.reload();
   await enter(page, pw);
   await expect(page.getByText("Một điều ước cuối")).toBeVisible();
+  await click(page, "Ước một điều");
+  await click(page, "Xem lại chuyện đôi mình");
+  await click(page, "Xem từ đầu");
+  await expect(page.getByText("Suỵt…")).toBeVisible();
   await click(page, "Khóa lại");
   await expect(page.getByLabel("Mật khẩu", { exact: true })).toHaveValue("");
   expect(errors).toEqual([]);
@@ -157,13 +166,11 @@ test("soạn, xem trước, nhập và xuất", async ({ page }) => {
   const file = await (await pending).path();
   await click(page, "Sinh nhật");
   await page.getByLabel("Người nhận").fill("Mưa");
-  await page
-    .getByLabel("Nhập JSON")
-    .setInputFiles({
-      name: "bad.json",
-      mimeType: "application/json",
-      buffer: Buffer.from("{}"),
-    });
+  await page.getByLabel("Nhập JSON").setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
   await expect(page.getByLabel("Người nhận")).toHaveValue("Mưa");
   page.on("dialog", (d) => d.accept());
   await page.getByLabel("Nhập JSON").setInputFiles(file);
@@ -241,6 +248,31 @@ test("bản mẫu tách biệt, màn hình hẹp và thao tác chạm", async ({
   await expect(page.getByRole("status")).toHaveText(sample.secrets.code);
   for (let i = 1; i <= 6; i++) {
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320);
+    if (i === 3) {
+      const seen = new Set<string>();
+      for (const mode of ["Ảnh lấy liền", "Dòng thời gian", "Thước phim"]) {
+        await click(page, mode);
+        for (const id of await page
+          .locator(".album .scene")
+          .evaluateAll((nodes) =>
+            nodes.map((n) => n.getAttribute("data-scene")!),
+          ))
+          seen.add(id);
+      }
+      expect(seen.size).toBe(9);
+      await page.locator(".print").first().tap();
+      await expect(page.locator(".swipe-caption")).toContainText("1/3");
+      await expect(page.locator("dialog .scene")).toHaveAttribute(
+        "data-scene",
+        "6",
+      );
+      await page.keyboard.press("ArrowRight");
+      await expect(page.locator("dialog .scene")).toHaveAttribute(
+        "data-scene",
+        "7",
+      );
+      await click(page, "Đóng ảnh");
+    }
     if (i < 6) await page.getByLabel("Tiếp theo").tap();
   }
   expect(hits).toBe(0);

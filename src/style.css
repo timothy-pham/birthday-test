@@ -508,43 +508,41 @@ nav.note {
   position: absolute;
   object-fit: cover;
 }
-.photo:has(i):before {
-  content: "";
-  width: 22%;
-  height: 22%;
+.scene {
+  width: 100%;
+  height: 100%;
   position: absolute;
-  background: #fff3c2;
-  border-radius: 50%;
-  top: 37%;
-  left: 56%;
-  box-shadow: 0 0 30px #fff6df;
+  inset: 0;
+  pointer-events: none;
+  transition: scale 0.3s;
 }
-.photo i,
-.photo strong,
-.photo b {
-  position: absolute;
-  font-size: 44px;
-  top: 4%;
-  left: 15%;
-  color: white;
+dialog .photo:has(.scene) {
+  width: min(100%, 52svh);
+  height: auto;
+  aspect-ratio: 1;
 }
-.photo strong {
-  left: 72%;
-  top: 22%;
+.zoom .scene {
+  scale: 1.6;
 }
-.photo b {
-  left: 50%;
-  font-size: 20px;
+.swipe-caption {
+  color: #925064;
+  font-size: 15px;
+  margin: 9px auto;
 }
-.pic1 {
-  background:
-    linear-gradient(155deg, transparent 64%, #83ae87 64%),
-    linear-gradient(25deg, #b7ce88 40%, #ffd5bd 40%, #fff0c7);
+.swipe-demo {
+  animation: swipe-demo 1.55s 0.45s both;
 }
-.pic2 {
-  background:
-    linear-gradient(28deg, #40355e 22%, transparent 22%),
-    linear-gradient(-22deg, #615888 34%, #a297c8 34%, #343658);
+@keyframes swipe-demo {
+  0%,
+  100% {
+    translate: 0;
+  }
+  38% {
+    translate: -26px;
+  }
+  68% {
+    translate: 7px;
+  }
 }
 .mode1 {
   flex-direction: column;
@@ -854,5 +852,53 @@ aside {
   from {
     translate: 0 70px;
     rotate: -5deg;
+  }
+}
+.replay-dialog {
+  width: min(92%, 485px);
+  padding: clamp(20px, 5vw, 38px);
+  text-align: center;
+  border-radius: 22px;
+  background: #fff9ef;
+  border: 2px solid #f6c9cb;
+  box-shadow: 0 18px 65px #180f32aa;
+}
+.replay-dialog[open] {
+  animation: slide 0.38s both;
+}
+.replay-dialog::backdrop {
+  background: #1e1332a6;
+  backdrop-filter: blur(5px);
+}
+.replay-dialog .keepsake {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: #ea8096;
+  margin-bottom: 16px;
+}
+.keepsake svg:not(:nth-child(2)) {
+  fill: #ffde87;
+  color: #cf9444;
+}
+.replay-dialog p {
+  margin: 16px auto 24px;
+  max-width: 36ch;
+}
+.replay-dialog .row {
+  overflow: visible;
+  gap: 12px;
+}
+.replay-dialog button:first-child {
+  background: #f7e6ec;
+}
+.replay-dialog .primary {
+  padding-inline: 18px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay-dialog[open],
+  .swipe-demo {
+    animation: none;
   }
 }

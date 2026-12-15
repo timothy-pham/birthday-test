@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Music, Pause, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Scenery } from "./Scenery";
 import { motion } from "motion/react";
 import { mime } from "./vault";
 import type { Session } from "./Story";
@@ -137,21 +138,17 @@ export function Photo({
   }, []);
   const { url } = useFile(book, near ? id : "");
   return (
-    <span ref={ref} className={"photo pic" + (i % 3)}>
+    <span ref={ref} className="photo">
       {id ? (
         url && url !== "!" ? (
-          <img alt={title} src={url} />
+          <img draggable={false} alt={title} src={url} />
         ) : url === "!" ? (
           "Không tải được ảnh"
         ) : (
           "Đang mở ảnh…"
         )
       ) : (
-        <>
-          <i>☁</i>
-          <b>✦</b>
-          <strong>☁</strong>
-        </>
+        <Scenery index={i} title={title} />
       )}
     </span>
   );
@@ -170,6 +167,16 @@ export function Gallery({
   const list = [...book.data.memories];
   if (mode === 1) list.sort((a, b) => a.date.localeCompare(b.date));
   const current = list[pos];
+  const scene = (i: number) => mode * 3 + (i % 3);
+  const [hint, showHint] = useState(false);
+  const hinted = useRef(false);
+  function openPhoto(i: number) {
+    if (!hinted.current && list.length > 1) {
+      hinted.current = true;
+      showHint(true);
+    }
+    move(i);
+  }
   function move(i: number) {
     select((i + list.length) % list.length);
     toggle(false);
@@ -203,9 +210,14 @@ export function Gallery({
             drag={mode === 0}
             dragConstraints={{ top: -20, left: -20, right: 20, bottom: 20 }}
             dragSnapToOrigin
-            onClick={() => move(i)}
+            onClick={() => openPhoto(i)}
           >
-            <Photo book={book} id={m.thumb || m.image} i={i} title={m.title} />
+            <Photo
+              book={book}
+              id={m.thumb || m.image}
+              i={scene(i)}
+              title={m.title}
+            />
             <span>
               <b>{m.title}</b>
               {m.caption}
@@ -223,8 +235,13 @@ export function Gallery({
       </div>
       <dialog
         ref={dialog}
-        onClose={() => select(-1)}
+        onClose={() => {
+          select(-1);
+          showHint(false);
+        }}
+        onPointerDown={() => showHint(false)}
         onKeyDown={(e) => {
+          showHint(false);
           if (e.key === "ArrowRight") move(pos + 1);
           if (e.key === "ArrowLeft") move(pos - 1);
         }}
@@ -235,6 +252,7 @@ export function Gallery({
               <X />
             </button>
             <motion.div
+              className={hint ? "swipe-demo" : ""}
               key={current.id}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -254,10 +272,15 @@ export function Gallery({
                   book={book}
                   id={current.image}
                   title={current.title}
-                  i={pos}
+                  i={scene(pos)}
                 />
               </button>
             </motion.div>
+            {list.length > 1 && (
+              <p className="swipe-caption">
+                ‹　Vuốt để xem ảnh　›　{pos + 1}/{list.length}
+              </p>
+            )}
             <h2>{current.title}</h2>
             {current.caption}
             <p>{current.description}</p>

@@ -33,24 +33,19 @@ Mở địa chỉ Vite kèm `/birthday-test/`. Bản phát hành không có trì
 - `BASE_PATH=/birthday-test/ npm run build` kiểm tra public, dựng dist rồi kiểm tra lại dist.
 - `npm run e2e` dùng bản dựng ở đường dẫn con trên, cổng 5199 và 5200. Các ca kiểm thử cấp dữ liệu giả trong trình duyệt, không cần mật khẩu thật.
 
-## Đăng lên GitHub Pages
+## GitHub Pages chỉ đăng bản minh họa
 
-Trong phần cài đặt Pages của kho, chọn nguồn GitHub Actions. Nếu dùng GitHub CLI và Pages chưa được bật, chủ kho có quyền quản trị có thể chạy `gh api --method POST repos/timothy-pham/birthday-test/pages -f build_type=workflow` sau khi nhánh chính có trên GitHub. Kiểm tra quyền chạy Actions và môi trường github-pages. Chỉ đăng sau khi đã cho phép chia sẻ gói.
-
-Sau khi làm theo hướng dẫn cá nhân hóa và đặt encrypted.zip trong private-content, chạy từ gốc dự án.
+[Trang công khai](https://timothy-pham.github.io/birthday-test/) dùng dữ liệu giả trong tools/sample.json. Nhập chuỗi bất kỳ để xem. Không nhập mật khẩu thật. Quy trình chạy khi đẩy main, kiểm tra bản nhận quà và trình soạn, sau đó dựng riêng dist-demo, chỉ chép giai điệu minh họa và kiểm tra danh sách tệp trước khi đăng. Không đưa private-content, public/encrypted, dist hay bản sao ZIP vào Git.
 
 ```sh
-npm run prepare:gift
-npm run qa
-git status --short
-git add -A -- public/encrypted
-git diff --cached --stat
-git commit -m "Cập nhật quà đã mã hóa"
-git push origin main
-gh run list --workflow deploy.yml --limit 1
-gh run watch
+BASE_PATH=/birthday-test/ npm run build:demo
+BASE_PATH=/birthday-test/ npx vite preview --outDir dist-demo
 ```
 
-Các lệnh cập nhật giả định mã ứng dụng đã được ghi nhận trong Git. Chỉ đẩy nhánh main sau khi tự kiểm tra danh sách thay đổi. Nếu kho từ xa còn trống, lần đẩy đầu cần cả mã ứng dụng và quy trình. Khi đẩy main, GitHub kiểm tra kiểu, quy tắc mã, kiểm thử, danh sách tệp và bản dựng trước khi đăng dist. Mở [địa chỉ dự kiến](https://timothy-pham.github.io/birthday-test/) sau khi tác vụ đăng báo thành công. Tải lại, mở bằng mật khẩu mới, kiểm tra ảnh và nhạc. Thay đổi trên máy không tự cập nhật trang.
+Để cập nhật bản mẫu, kiểm tra các thay đổi bằng `git status --short` và `git diff --cached --stat`, ghi nhận mã nguồn đã kiểm tra rồi chạy `git push origin main`. Theo dõi bằng `gh run watch`. Trong phần cài đặt Pages, chọn GitHub Actions làm nguồn.
+
+## Bản riêng trên máy
+
+Chỉ chạy `npm run prepare:gift` khi muốn thay gói cục bộ. Dùng `npm run build && npm run preview` để xem bản nhận quà ở đường dẫn gốc. Chỉ triển khai thư mục dist riêng sau khi chủ quà cho phép. Nếu có bản dựng tách biệt trong private-content/site, dùng `npx vite preview --outDir private-content/site --host 127.0.0.1 --port 5211` để mở lại trên máy.
 
 Xem [tình trạng dự án](PROJECT_STATUS.md) để biết phạm vi kiểm thử và phần còn lại.

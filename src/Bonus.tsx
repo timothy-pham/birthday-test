@@ -38,7 +38,7 @@ export default function Bonus({
       )}
       {bonus.collect && (
         <p>
-          Bộ sưu tập của em　
+          Bộ sưu tập của chị　
           {eggs
             .map(
               (k) =>
@@ -55,7 +55,7 @@ export default function Bonus({
       )}
       {bonus.reasons.map((a, i) => (
         <details key={a.id} className="note">
-          <summary>♡ Lý do anh yêu em thứ {i + 1}</summary>
+          <summary>♡ Lý do em yêu chị thứ {i + 1}</summary>
           {a.text}
         </details>
       ))}

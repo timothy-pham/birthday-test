@@ -2,14 +2,17 @@ import { readdir, readFile, lstat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { header, limit } from "../src/vault.ts";
 async function audit(dir: string) {
+  const demo = dir === "dist-demo";
+  const built = dir === "dist" || demo;
   const files = await readdir(dir, { recursive: true });
   for (const name of files) {
+    if (demo && name.startsWith("encrypted")) throw Error();
     const path = dir + "/" + name,
       stat = await lstat(path);
     if (stat.isSymbolicLink()) throw Error();
     if (
       stat.isDirectory() &&
-      (name === "encrypted" || (dir === "dist" && name === "assets"))
+      (name === "encrypted" || (built && name === "assets"))
     )
       continue;
     const b = await readFile(path);
@@ -38,14 +41,15 @@ async function audit(dir: string) {
       continue;
     }
     if (
-      dir === "dist" &&
+      built &&
       (name === "index.html" || /^assets\/[\w.-]+\.(css|js|woff2)$/.test(name))
     ) {
       if (
         !name.endsWith("woff2") &&
-        /Xưởng quà nhỏ|Thả hoặc chọn nhiều ảnh|Thêm câu chuyện của hai đứa|OLU_PRIVATE_CANARY|private-content\//.test(
-          b.toString(),
-        )
+        ((!demo && b.toString().includes("Thêm câu chuyện của hai đứa")) ||
+          /Xưởng quà nhỏ|Thả hoặc chọn nhiều ảnh|OLU_PRIVATE_CANARY|private-content\//.test(
+            b.toString(),
+          ))
       )
         throw Error();
       continue;

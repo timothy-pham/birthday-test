@@ -161,6 +161,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
       confetti.reset();
     };
   }, [s, egg, burst]);
+  const replayDialog = useRef<HTMLDialogElement>(null);
   function go(page: number, reset = false) {
     if (
       n === 5 &&
@@ -246,11 +247,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
                 {p.complete.includes(i + 1) && " ✓"}
               </button>
             ))}
-            <button
-              onClick={() => {
-                if (confirm("Xóa tiến trình và bắt đầu lại?")) go(1, true);
-              }}
-            >
+            <button onClick={() => replayDialog.current?.showModal()}>
               Bắt đầu lại
             </button>
           </nav>
@@ -272,7 +269,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
                   <Bunny open={opening} />
                 </button>
                 <h1>Suỵt…</h1>
-                <p>Anh có điều đặc biệt dành riêng cho em.</p>
+                <p>Em có điều đặc biệt dành riêng cho chị.</p>
                 <button className="primary" onClick={() => fold(true)}>
                   Mở điều bất ngờ <Heart />
                 </button>
@@ -339,7 +336,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
                 >
                   <Bunny open={opening} />
                 </button>
-                <h1>Lá thư cho em</h1>
+                <h1>Lá thư cho chị</h1>
                 <button className="primary" onClick={() => fold(true)}>
                   Mở thư
                 </button>
@@ -412,11 +409,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
                       />
                     ))}
                   </div>
-                  <button
-                    onClick={() => {
-                      if (confirm("Bắt đầu lại hành trình?")) go(1, true);
-                    }}
-                  >
+                  <button onClick={() => replayDialog.current?.showModal()}>
                     Xem lại chuyện đôi mình
                   </button>
                   {d.bonus.room && next("Phòng quà")}
@@ -434,6 +427,37 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
             </Suspense>
           )}
         </motion.main>
+        <dialog
+          ref={replayDialog}
+          className="replay-dialog"
+          aria-labelledby="replay-title"
+        >
+          <form method="dialog">
+            <div className="keepsake">
+              <Star size={20} />
+              <Heart size={42} fill="currentColor" />
+              <Star size={20} />
+            </div>
+            <h2 id="replay-title">Mình đọc lại từ đầu nhé?</h2>
+            <p>
+              Chúng mình sẽ trở về lá thư đầu tiên. Tiến trình, điểm trò chơi và
+              những bí mật đã tìm thấy sẽ được đặt lại.
+            </p>
+            <div className="row">
+              <button autoFocus>Ở lại đây</button>
+              <button
+                type="button"
+                className="primary"
+                onClick={() => {
+                  replayDialog.current?.close();
+                  go(1, true);
+                }}
+              >
+                <RotateCcw /> Xem từ đầu
+              </button>
+            </div>
+          </form>
+        </dialog>
         <footer>
           <button
             disabled={n === 1}

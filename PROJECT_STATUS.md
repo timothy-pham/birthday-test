@@ -13,6 +13,6 @@ Chạy npm run qa bằng Node 22.14. ESLint, TypeScript, 4 ca Vitest, dựng tĩ
 
 ## Còn lại và giới hạn
 
-- Chưa đẩy lên GitHub, chưa bật Pages, chưa chạy Actions trên máy chủ hoặc kiểm tra URL công khai. Cần chủ kho đồng ý trước khi xuất bản. Không có quà cá nhân trong public. Bản dựng thường sẽ khóa khi thiếu gói.
+- GitHub Pages đã được bật với nguồn GitHub Actions. Chỉ dist-demo được phép đăng lên Pages. Bản riêng tách khỏi Git. Bản dựng thường sẽ khóa khi thiếu gói.
 - Chưa thử trên iPhone, Android hoặc Safari thực tế, mạng chậm thực, thư viện ảnh lớn hay mọi tổ hợp thiết bị và chiều rộng. WebKit dùng JPEG khi không xuất được WebP. Cắt ảnh hiện là cắt vuông giữa ảnh. Âm thanh cần nén trước nếu cần. Không hỗ trợ video, ghi âm trực tiếp hay thổi bằng micrô. Không có ca kiểm tra từ chối micrô vì ứng dụng không xin quyền này.
-- Chưa có ảnh, tên, ngày hoặc lời nhắn thật. Chủ quà cần thay dữ liệu mẫu, lưu sao lưu, kiểm tra đường dẫn, âm lượng và thiết bị nhận trước khi gửi. Làm theo PERSONALIZATION.md và README.md.
+- Kho công khai chỉ có mẫu. Ba chế độ dùng chín tranh khác nhau khi chưa chọn ảnh, kèm gợi ý vuốt và thiệp xác nhận xem lại. Kiểm tra album, âm lượng và thiết bị nhận trước khi gửi. Làm theo PERSONALIZATION.md và README.md.

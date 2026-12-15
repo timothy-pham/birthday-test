@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import { existsSync } from "node:fs";
 export default defineConfig(({ command, mode }) => ({
   base: process.env.BASE_PATH || "/",
+  publicDir: mode === "demo" && command === "build" ? false : "public",
   define: {
     __DEMO__: JSON.stringify(
       mode === "demo" ||

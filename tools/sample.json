@@ -1,18 +1,27 @@
 {
   "version": 1,
   "birthday": {
-    "recipient": "Em bé",
-    "sender": "Anh",
+    "recipient": "Mây",
+    "sender": "Em",
     "birth": "",
     "since": "",
-    "invitation": "Mời em đến dự một bữa tiệc nhỏ giữa những vì sao.\nKhách mời duy nhất là em!",
+    "invitation": "Em mời chị đến dự một bữa tiệc nhỏ giữa những vì sao.\nKhách mời duy nhất là chị!",
     "greeting": "Chúc mừng sinh nhật,",
-    "wish": "Nhắm mắt lại và ước một điều nhé, em yêu!",
-    "final": "Giữa cả vũ trụ bao la, anh thật vui vì mình đã gặp nhau.",
+    "wish": "Nhắm mắt lại và ước một điều nhé, chị yêu!",
+    "final": "Giữa cả vũ trụ bao la, em thật vui vì mình đã gặp nhau.",
     "stars": [
-      { "id": "s1", "text": "Mong em luôn ngủ ngon." },
-      { "id": "s2", "text": "Mong em được làm điều mình thích." },
-      { "id": "s3", "text": "Mong mỗi ngày đều có một lý do để cười." }
+      {
+        "id": "s1",
+        "text": "Mong chị luôn ngủ ngon."
+      },
+      {
+        "id": "s2",
+        "text": "Mong chị được làm điều mình thích."
+      },
+      {
+        "id": "s3",
+        "text": "Mong mỗi ngày đều có một lý do để cười."
+      }
     ]
   },
   "memories": [
@@ -33,7 +42,7 @@
       "date": "",
       "title": "Ngày đầy nắng",
       "caption": "Một chút dịu dàng",
-      "description": "Viết về một ngày em muốn nhớ mãi.",
+      "description": "Viết về một ngày chị muốn nhớ mãi.",
       "secret": ""
     },
     {
@@ -48,53 +57,83 @@
     }
   ],
   "letter": {
-    "body": "Gửi người anh thương nhất,\n\nChúc mừng sinh nhật em!\nCảm ơn em vì những nụ cười, những phút ngốc nghếch và cả những lần mình giận nhau tí xíu.\n\nAnh chưa biết mai này ra sao, chỉ mong chúng mình còn thật nhiều ngày cùng nhau viết tiếp cuốn sổ này.\n\nTuổi mới, chúc em bình an, được đi thật xa và luôn có một nơi ấm áp để trở về.\n\nAnh thương em nhiều hơn tất cả những vì sao trong vũ trụ nhỏ này.",
-    "signature": "Thương em,",
+    "body": "Gửi chị, người em thương nhất,\n\nChúc mừng sinh nhật chị!\nCảm ơn chị vì những nụ cười, những phút ngốc nghếch và cả những lần mình giận nhau tí xíu.\n\nEm chưa biết mai này ra sao, chỉ mong chúng mình còn thật nhiều ngày cùng nhau viết tiếp cuốn sổ này.\n\nTuổi mới, chúc chị bình an, được đi thật xa và luôn có một nơi ấm áp để trở về.\n\nEm thương chị nhiều hơn tất cả những vì sao trong vũ trụ nhỏ này.",
+    "signature": "Thương chị,",
     "voice": ""
   },
   "games": {
     "choices": [
-      { "id": "c1", "text": "Em" },
-      { "id": "c2", "text": "Anh" }
+      {
+        "id": "c1",
+        "text": "Chị"
+      },
+      {
+        "id": "c2",
+        "text": "Em"
+      }
     ],
-    "cute": "Máy chấm điểm đã kiểm tra lại ba lần. Vẫn là em!",
+    "cute": "Máy chấm điểm đã kiểm tra lại ba lần. Vẫn là chị!",
     "threshold": 5,
-    "low": "Tim còn lại anh giữ hộ nhé!",
-    "high": "Em bắt được cả tim anh rồi!",
+    "low": "Tim còn lại em giữ hộ nhé!",
+    "high": "Chị bắt được cả tim em rồi!",
     "quiz": [
       {
         "id": "q1",
         "question": "Khi hai đứa cãi nhau, ai luôn đúng?",
         "answers": [
-          { "id": "a1", "text": "Anh" },
-          { "id": "a2", "text": "Em" }
+          {
+            "id": "a1",
+            "text": "Em"
+          },
+          {
+            "id": "a2",
+            "text": "Chị"
+          }
         ],
-        "result": "Tất nhiên là em! Anh chỉ đúng khi đồng ý với em."
+        "result": "Tất nhiên là chị! Em chỉ đúng khi đồng ý với chị."
       },
       {
         "id": "q2",
         "question": "Một ngày cần bao nhiêu cái ôm?",
         "answers": [
-          { "id": "a3", "text": "Một cái" },
-          { "id": "a4", "text": "Mười cái" }
+          {
+            "id": "a3",
+            "text": "Một cái"
+          },
+          {
+            "id": "a4",
+            "text": "Mười cái"
+          }
         ],
         "result": "Câu hỏi mẹo! Ôm bao nhiêu cũng chưa đủ."
       }
     ],
     "buttons": [
-      { "id": "b1", "text": "Đừng bấm!" },
-      { "id": "b2", "text": "Ơ, đã bảo mà!" },
-      { "id": "b3", "text": "Lần cuối nhé?" }
+      {
+        "id": "b1",
+        "text": "Đừng bấm!"
+      },
+      {
+        "id": "b2",
+        "text": "Ơ, đã bảo mà!"
+      },
+      {
+        "id": "b3",
+        "text": "Lần cuối nhé?"
+      }
     ],
-    "surprise": "Bắt quả tang! Phạt em nhận một cái ôm.",
+    "surprise": "Bắt quả tang! Phạt chị nhận một cái ôm.",
     "award": "Chính thức là người đáng yêu nhất vũ trụ!"
   },
   "secrets": {
-    "heart": "Anh thương em thêm ba lần nữa!",
+    "heart": "Em thương chị thêm ba lần nữa!",
     "joke": "Thỏ chỉ làm việc khi được trả bằng cà rốt.",
-    "code": "Em tìm thấy mật mã của các vì sao!",
+    "code": "Chị tìm thấy mật mã của các vì sao!",
     "compliments": [
-      { "id": "e1", "text": "Nụ cười của em làm cả trời bừng sáng!" }
+      {
+        "id": "e1",
+        "text": "Nụ cười của chị làm cả trời bừng sáng!"
+      }
     ]
   },
   "settings": {

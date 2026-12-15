@@ -25,7 +25,7 @@ ffmpeg -i private-content/goc.wav -map_metadata -1 -vn -b:a 128k private-content
 
 ## Mã hóa và cập nhật
 
-Tạo `private-content/` nếu chưa có. Đặt **encrypted.zip** vào đó. Chạy `npm run prepare:gift`, nhập mật khẩu khi được hỏi. Lệnh kiểm tra xác thực các tệp, chuyển gói trước vào thư mục cu-… riêng rồi đặt gói mới vào public/encrypted. Không cần giải nén thủ công. Khởi động lại Vite sau khi thay gói. Xem lại bản phát hành và làm theo [các bước đăng](README.md#đăng-lên-github-pages).
+Tạo `private-content/` nếu chưa có. Đặt **encrypted.zip** vào đó. Chạy `npm run prepare:gift`, nhập mật khẩu khi được hỏi. Lệnh kiểm tra xác thực các tệp, chuyển gói trước vào thư mục cu-… riêng rồi đặt gói mới vào public/encrypted. Không cần giải nén thủ công. Khởi động lại Vite sau khi thay gói. Xem lại bản phát hành và làm theo [hướng dẫn bản riêng](README.md#bản-riêng-trên-máy). GitHub Pages của kho này chỉ phục vụ bản minh họa.
 
 Để đổi mật khẩu, khôi phục nháp bằng mật khẩu cũ, thay trường mật khẩu, xuất nháp mới và ZIP mới. Kiểm tra mở lại được bằng mật khẩu mới trước khi đăng. Mỗi lần xuất tạo phiên bản tiến trình mới. Gửi mật khẩu qua kênh riêng.
 
