@@ -107,7 +107,7 @@ async function main() {
     for (const m of data.memories) m.voice = await audio(m.voice);
     data.letter.voice = await audio(data.letter.voice);
   }
-  const password = await ask("Mật khẩu mới (từ 16 ký tự) ");
+  const password = await ask("Mật khẩu mới ");
   if (password !== (await ask("Nhập lại mật khẩu "))) throw Error();
   const result = await pack(data, files, password),
     target = dir + "goi-" + random().slice(0, 8);

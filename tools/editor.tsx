@@ -515,7 +515,7 @@ function Studio() {
             MiB
           </p>
           <label>
-            Mật khẩu mở hoặc xuất gói (ít nhất 16 ký tự)
+            Mật khẩu mở hoặc xuất gói
             <input
               type="password"
               autoComplete="off"

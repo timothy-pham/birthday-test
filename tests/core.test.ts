@@ -57,6 +57,10 @@ it("xác thực văn bản, ảnh và mật khẩu", async () => {
   await expect(unlock(pass, read)).rejects.toThrow();
   encrypted["v1.json"] = encode("{}");
   await expect(unlock(pass, read)).rejects.toThrow();
+  await expect(pack(d, files, "   ")).rejects.toThrow();
+  const shortEncrypted = await pack(d, files, "1234");
+  const shortSession = await unlock("1234", async (k: string) => shortEncrypted[k]);
+  expect(shortSession.data).toEqual(d);
 });
 it("từ chối gói quá ngắn, tham số sai và tệp không có quyền đưa lên mạng", async () => {
   const { execFileSync } = await import("node:child_process");

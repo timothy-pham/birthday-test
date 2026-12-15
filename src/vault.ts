@@ -78,8 +78,7 @@ const params = (name: string, iv: Bytes) => ({
 });
 export async function pack(data: Data, files: Files, password: string) {
   if (password.length > 1024) throw Error("Hãy dùng tối đa 1024 ký tự.");
-  if (password.trim().length < 16)
-    throw Error("Hãy chọn mật khẩu từ 16 ký tự.");
+  if (!password.trim()) throw Error("Hãy nhập mật khẩu.");
   const d = check(data, files),
     h = {
       version: 1,
