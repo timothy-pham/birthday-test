@@ -2,7 +2,10 @@ import { defineConfig } from "vite";
 import { existsSync } from "node:fs";
 export default defineConfig(({ command, mode }) => ({
   base: process.env.BASE_PATH || "/",
-  publicDir: mode === "demo" && command === "build" ? false : "public",
+  publicDir:
+    (mode === "demo" || mode === "studio") && command === "build"
+      ? false
+      : "public",
   define: {
     __DEMO__: JSON.stringify(
       mode === "demo" ||
@@ -22,5 +25,10 @@ export default defineConfig(({ command, mode }) => ({
       ],
     },
   },
-  build: { assetsInlineLimit: 0 },
+  build: {
+    assetsInlineLimit: 0,
+    ...(mode === "studio"
+      ? { outDir: "dist-studio", rollupOptions: { input: "studio.html" } }
+      : {}),
+  },
 }));

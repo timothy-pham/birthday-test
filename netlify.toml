@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build:studio"
+  publish = "dist-studio"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/studio.html"
+  to = "/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

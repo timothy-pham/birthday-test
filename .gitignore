@@ -24,6 +24,7 @@ playwright-report/
 *.mp4
 *.m4a
 dist-demo/
+dist-studio/
 /public/encrypted/
 !src/assets/foley.mp3
 !src/assets/album.webp
