@@ -25,3 +25,9 @@ playwright-report/
 *.m4a
 dist-demo/
 /public/encrypted/
+!src/assets/foley.mp3
+!src/assets/album.webp
+!src/assets/bunny.webp
+!src/assets/cake.webp
+!src/assets/night.webp
+!src/assets/sheet.webp

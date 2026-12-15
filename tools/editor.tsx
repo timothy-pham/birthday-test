@@ -1,3 +1,5 @@
+import "../src/style.css";
+import { Recorder } from "./Recorder";
 import { useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { Story } from "../src/Story";
@@ -15,7 +17,7 @@ import {
 import { archive, restore } from "./archive";
 import { image, decode } from "./media";
 import sample from "./sample.json";
-import "../src/style.css";
+
 import "./studio.css";
 const labels: Record<string, string> = {
   birthday: "Sinh nhật",
@@ -30,6 +32,7 @@ const labels: Record<string, string> = {
   stars: "Các ngôi sao",
   text: "Nội dung",
   memories: "Kỷ niệm",
+  place: "Địa điểm",
   image: "Ảnh",
   date: "Ngày",
   title: "Tiêu đề",
@@ -81,6 +84,8 @@ function blank(k: string): any {
   if (k === "memories")
     return {
       ...sample.memories[0],
+      place: "",
+      voice: "",
       id,
       title,
       secret: "",
@@ -204,6 +209,7 @@ function Studio() {
     const k = path.at(-1)!,
       label = labels[k],
       change = (x: any) => edit(path, x);
+    if (k === "sky") return <p key={k}>Bản đồ sao · {v.label}</p>;
     if (k === "id" || k === "thumb") return null;
     if (Array.isArray(v))
       return (
@@ -276,6 +282,15 @@ function Studio() {
                 });
             }}
           />
+          {k === "voice" && (
+            <Recorder
+              save={(bytes) => {
+                if (v && !confirm("Thay lời nhắn đang có?")) return;
+                const id = random();
+                edit(path, id, { [id]: bytes });
+              }}
+            />
+          )}
           {files[v] && (
             <>
               <Preview bytes={files[v]} />

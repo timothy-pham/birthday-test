@@ -1,0 +1,827 @@
+.album .print {
+  padding: 0;
+  background: none;
+  perspective: 1000px;
+  box-shadow: none;
+  align-self: flex-start;
+  display: block;
+}
+.album .print:before {
+  z-index: 2;
+  pointer-events: none;
+}
+.sheet {
+  display: grid;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.2, 0.78, 0.2, 1);
+}
+.turned .sheet {
+  transform: rotateY(180deg);
+}
+.sheet > * {
+  grid-area: 1/1;
+  backface-visibility: hidden;
+  background: #fffdf7;
+  box-shadow:
+    0 14px 25px #71364824,
+    0 2px 5px #56233b25;
+  min-width: 0;
+  padding: 14px 14px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 3px;
+  width: 100%;
+  justify-content: flex-start;
+}
+.sheet .front:hover:not(:disabled) {
+  translate: none;
+}
+.sheet .reverse {
+  transform: rotateY(180deg);
+  background: repeating-linear-gradient(#fffbef 0 31px, #e9dcd3 31px 32px);
+  justify-content: center;
+  padding: 24px 18px 58px;
+  gap: 9px;
+}
+.reverse p {
+  font:
+    650 24px/1.35 "Dancing Script Variable",
+    cursive;
+  white-space: pre-line;
+  max-height: 200px;
+  overflow: auto;
+  width: 100%;
+}
+.reverse time,
+.reverse > span {
+  color: #845369;
+  font-size: 15px;
+}
+.flip {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  min-width: 124px;
+  background: none;
+  color: var(--rose);
+  padding: 5px;
+  gap: 6px;
+}
+.mode1 .front {
+  flex-direction: row;
+  gap: 14px;
+  padding: 18px 18px 57px;
+  justify-content: center;
+}
+.mode2 .print {
+  touch-action: auto;
+}
+.developing .photo {
+  filter: brightness(0.44) saturate(0.16) sepia(0.36);
+}
+.print .photo {
+  transition: filter 1.7s;
+}
+.developing .photo:after {
+  content: "Chạm để rửa ảnh";
+  position: absolute;
+  font-size: 15px;
+  color: white;
+  bottom: 10px;
+  text-shadow: 0 1px 4px black;
+}
+dialog .photo {
+  animation: develop 1s both;
+}
+@keyframes develop {
+  from {
+    filter: sepia(0.65) brightness(0.44);
+  }
+}
+.voice {
+  display: flex;
+  flex-direction: column;
+  margin: 12px auto;
+  width: fit-content;
+  background: #fae5df;
+  border: 1px dashed #ce8b8a;
+  border-radius: 12px;
+  font: 750 14px "Nunito Variable";
+}
+.voice button {
+  background: none;
+  gap: 8px;
+  padding: 6px;
+}
+.voice input {
+  width: 128px;
+}
+.scratch {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 16px auto;
+  text-align: center;
+}
+.scratch canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  border-radius: 12px;
+  cursor: crosshair;
+  box-shadow: 0 2px 3px #8b4d4e33;
+  outline: 1px dashed #b77657;
+  outline-offset: 3px;
+}
+.scratch > button {
+  margin-top: 7px;
+  background: none;
+  font-size: 14px;
+  text-decoration: underline;
+}
+.revealed {
+  animation: appear 0.45s both;
+  padding: 14px;
+  background: #fff7e7;
+  border: 1px dashed #dd9868;
+  border-radius: 12px;
+}
+.story.chapter-2:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    #8c4d48 0%,
+    #452837 35%,
+    #24172f 76%
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 1s;
+}
+.story.dim:before {
+  opacity: 0.97;
+}
+.chapter-2 main h1,
+.chapter-2 em,
+.chapter-2 p,
+.chapter-2 footer button {
+  transition: color 0.85s;
+}
+.dim main h1,
+.dim p,
+.dim footer button {
+  color: #fff1d9;
+}
+.dim main em {
+  color: #ffbac0;
+  text-shadow: 0 0 26px #dc787c99;
+}
+.smoke {
+  position: absolute;
+  width: 48px;
+  height: 118px;
+  left: -24px;
+  bottom: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.smoke path {
+  fill: none;
+  stroke: #fff8e6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: blur(1.5px);
+  stroke-dasharray: 148;
+  animation: wisp 1.35s both;
+}
+@keyframes wisp {
+  0% {
+    stroke-dashoffset: 148;
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.88;
+  }
+  68% {
+    stroke-dashoffset: 0;
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(8px, -52px);
+    opacity: 0;
+    stroke-dashoffset: -118;
+  }
+}
+@media (max-width: 760px) {
+  .mode1 .front {
+    flex-direction: column;
+  }
+  .mode1 .print {
+    padding: 0;
+  }
+}
+.letter {
+  border-radius: 2px 2px 20px 2px;
+  box-shadow:
+    0 2px 2px #88565a26,
+    4px 6px #f7e2db,
+    5px 8px #cd9e9822,
+    0 20px 35px #60345120;
+}
+.letter > div:first-of-type {
+  padding-right: 22px;
+}
+.story .music.voice {
+  max-width: 100%;
+}
+.chapter-7 main .note {
+  text-shadow: none;
+}
+.story .print .reverse .voice {
+  font: 750 14px "Nunito Variable";
+}
+@media (max-width: 480px) {
+  .story .album {
+    padding-inline: 6px;
+  }
+  .story .mode2 {
+    padding-inline: 18px;
+  }
+  .chapter-3 main > .row button {
+    font-size: 14px;
+    padding: 8px 9px;
+  }
+  .chapter-3 main > .row {
+    gap: 5px;
+  }
+  .letter {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cake i:before,
+  .cake:after,
+  .story .lantern,
+  .story .hover-light,
+  .story .stars button {
+    animation: none !important;
+  }
+}
+.sticker {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  width: 1em;
+  aspect-ratio: 1;
+  background: url("./assets/sheet.webp") no-repeat;
+  background-size: 400% 400%;
+  pointer-events: none;
+  clip-path: inset(1.25%);
+}
+.sky > .sticker,
+.sky .fleck,
+.trail {
+  position: absolute;
+}
+.sky .motif-plane {
+  width: clamp(65px, 10vw, 155px);
+  left: 11%;
+  top: 21%;
+  transform: rotate(-8deg);
+  translate: var(--shift, 0) 0;
+  transition: translate 0.5s;
+}
+.trail {
+  width: 22%;
+  left: -1%;
+  top: calc(21% + 3.5vw);
+}
+.sky .motif-planet {
+  width: clamp(75px, 13vw, 180px);
+  right: 9%;
+  top: 18%;
+  animation: float 7s ease-in-out infinite;
+}
+.sky > .motif-rose {
+  bottom: -4vw;
+  width: clamp(125px, 22vw, 372px);
+  opacity: 0.78;
+}
+.left-rose {
+  left: -4.8vw;
+  rotate: 9deg;
+}
+.right-rose {
+  right: -6vw;
+  transform: scaleX(-1);
+  rotate: -12deg;
+}
+.fleck {
+  opacity: 0.7;
+  animation: float 6s ease-in-out infinite;
+}
+.brand .sticker {
+  width: 37px;
+  rotate: -8deg;
+}
+.gate form .motif-key {
+  width: 27px;
+}
+.gate footer .motif-heart {
+  width: 25px;
+}
+.bunny {
+  position: relative;
+  display: block;
+  width: min(382px, 42vh, 90%);
+  margin: 0 auto 18px;
+}
+.bunny img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.lifting-paper {
+  position: absolute;
+  left: 27%;
+  width: 46%;
+  height: 31%;
+  top: 56%;
+  background: #fff9e9;
+  color: #bf4960;
+  border-radius: 3px;
+  box-shadow: 0 2px 12px #8a4e443b;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  animation: lift 0.62s both;
+  transform-origin: bottom;
+}
+@keyframes lift {
+  0% {
+    transform: scaleY(0.05) rotate(3deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-128%) rotate(-6deg) scale(1.45);
+    opacity: 1;
+  }
+}
+.gate .sky {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    #fffdf0 0%,
+    #fff7eb 46%,
+    #fce3db
+  );
+}
+.story .sky > .motif-rose {
+  opacity: 0.44;
+}
+.story .sky .motif-plane,
+.story .sky .motif-planet,
+.story .trail {
+  opacity: 0.6;
+}
+footer .motif-rabbit {
+  width: 35px;
+}
+footer .motif-heart {
+  width: 28px;
+}
+.keepsake .motif-heart {
+  width: 48px;
+}
+.keepsake .motif-twinkle {
+  width: 24px;
+}
+.stationery {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(100%, 315px);
+  aspect-ratio: 1;
+  rotate: -5deg;
+  transition: rotate 0.4s;
+}
+.stationery .motif-letter {
+  width: 100%;
+  filter: drop-shadow(1px 11px 6px #69353f1c);
+}
+.art:hover .stationery {
+  rotate: 1deg;
+}
+.stationery .letter-card {
+  position: absolute;
+  background: repeating-linear-gradient(#fffaee 0 34px, #efd7c7 34px 35px);
+  box-shadow: 0 2px 9px #64334420;
+  width: 72%;
+  height: 43%;
+  top: 46%;
+  padding-top: 14px;
+  color: #a54858;
+  font: 700 24px/1.3 "Dancing Script Variable";
+  opacity: 0;
+  transition:
+    transform 0.57s,
+    opacity 0.24s;
+}
+.unfold .letter-card {
+  transform: translateY(-112%) rotate(9deg);
+  opacity: 1;
+}
+.petal-seal {
+  width: 68px;
+  position: absolute;
+  top: -21px;
+  right: -17px;
+  rotate: 19deg;
+}
+.party {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.party .sticker {
+  position: absolute;
+  width: clamp(82px, 18vw, 265px);
+  left: 6%;
+  top: 30%;
+  rotate: -12deg;
+  animation: drift 6s ease-in-out infinite;
+}
+.party .sticker + .sticker {
+  left: auto;
+  right: 5%;
+  top: 42%;
+  scale: -0.85 0.85;
+  animation-delay: -3s;
+}
+.dim .party {
+  opacity: 0.55;
+}
+.chapter-2 .sky .sticker,
+.chapter-2 .trail {
+  display: none;
+}
+.chapter-2 main {
+  gap: 15px;
+}
+.chapter-2 .cake {
+  display: block;
+  position: relative;
+  padding: 0;
+  width: min(440px, 48vh, 94%);
+  margin: 34px auto 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  isolation: isolate;
+  opacity: 1;
+}
+.chapter-2 .cake:hover:not(:disabled) {
+  box-shadow: none;
+  translate: 0 -2px;
+}
+.cake img {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 15px 14px #150a1c40);
+  pointer-events: none;
+}
+.cake:after {
+  content: "";
+  inset: -40% -30% -25%;
+  position: absolute;
+  z-index: -2;
+  background: radial-gradient(ellipse, #ffb55369, transparent 65%);
+  animation: pulse 2s ease-in-out infinite;
+}
+.cake.out:after {
+  display: none;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.76;
+    scale: 0.95;
+  }
+}
+.wick {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.wick0 {
+  left: 28.65%;
+  top: 12.2%;
+}
+.wick1 {
+  left: 54.15%;
+  top: 2.2%;
+}
+.wick2 {
+  left: 70.95%;
+  top: 19.65%;
+}
+.flame {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  translate: -50% 0;
+  width: clamp(18px, 3.1vh, 26px);
+  height: auto;
+  transform-origin: 50% 95%;
+  filter: drop-shadow(0 0 6px #ffd979) drop-shadow(0 0 18px #ffba4e);
+  animation: light-wick 0.92s infinite alternate ease-in-out;
+  transition:
+    opacity 0.22s,
+    scale 0.24s;
+}
+.wick:after {
+  content: "";
+  position: absolute;
+  left: -65px;
+  bottom: -47px;
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(ellipse, #ffd86955, transparent 68%);
+  animation: pulse 1s infinite alternate;
+}
+.wick1 .flame {
+  animation-delay: -0.5s;
+}
+.wick2 .flame {
+  animation-delay: -0.32s;
+}
+.out .flame {
+  opacity: 0;
+  scale: 0.1;
+}
+.out .wick:after {
+  display: none;
+}
+@keyframes light-wick {
+  0% {
+    transform: skewX(9deg) scaleY(0.84);
+  }
+  35% {
+    transform: skewX(-6deg);
+  }
+  73% {
+    transform: skewX(10deg) scaleY(0.9);
+  }
+  100% {
+    transform: skewX(-4deg) scaleY(1.06);
+  }
+}
+.chapter-5 .game-gift,
+.chapter-7 .game-gift {
+  width: min(168px, 30vw);
+  rotate: -6deg;
+  display: block;
+  margin: 0 auto 12px;
+}
+.chapter-7 p .sticker {
+  width: 36px;
+}
+.catch .motif-basket {
+  width: 1.36em;
+}
+.catch .motif-heart {
+  width: 1em;
+}
+.sheet .scene {
+  inset: -0.55%;
+  height: 101.1%;
+  width: 101.1%;
+}
+.photo:has(.scene) {
+  background: #fff5ed;
+}
+.zoom .scene {
+  scale: 1.65;
+}
+@media (max-width: 760px) {
+  .sky .motif-plane {
+    top: 11%;
+    left: 2%;
+    width: 19vw;
+  }
+  .trail {
+    top: calc(11% + 6vw);
+    width: 19vw;
+  }
+  .sky .motif-planet {
+    top: 11%;
+    right: 1%;
+    width: 23vw;
+  }
+  .story .sky .motif-plane,
+  .story .sky .motif-planet,
+  .story .trail {
+    opacity: 0.2;
+  }
+  .story .sky > .motif-rose {
+    opacity: 0.26;
+  }
+  .gate .sky > .motif-rose {
+    width: 31vw;
+    bottom: -4vw;
+    opacity: 0.6;
+  }
+  .brand .sticker {
+    width: 28px;
+  }
+  .gate .bunny {
+    width: min(80%, 36vh);
+  }
+  .chapter-2 .party .sticker {
+    left: -7%;
+    top: 30%;
+  }
+  .chapter-2 .party .sticker + .sticker {
+    right: -7%;
+    left: auto;
+    top: 37%;
+  }
+  .chapter-2 .party {
+    opacity: 0.42;
+  }
+  .chapter-2 .cake {
+    width: min(91%, 42vh);
+  }
+  .chapter-2 main h1 {
+    font-size: clamp(32px, 8.7vw, 44px);
+  }
+  .chapter-2 .cake .flame {
+    width: 19px;
+  }
+  .petal-seal {
+    right: -12px;
+    width: 52px;
+  }
+}
+@media (max-height: 675px) {
+  .gate .bunny {
+    width: 30vh;
+  }
+  .gate .sky > .motif-rose {
+    width: 22vw;
+    opacity: 0.42;
+  }
+}
+/* Viền mực và đường khâu trên các nút giấy. */
+.gate .primary,
+.story .primary,
+.story main > .row:not(.stars) > button,
+.story header > button,
+.story .music,
+.story header > .row > button,
+.gate label,
+.story .map-star {
+  border-radius: 38px 29px 36px 27px / 29px 31px 27px 36px;
+  border: 1.3px solid #a2616b59;
+}
+.gate .primary,
+.story .primary,
+.story main > .row:not(.stars) > button[aria-pressed="true"] {
+  position: relative;
+  outline-offset: 5px;
+}
+.gate .primary:after,
+.story .primary:after,
+.story main > .row:not(.stars) > button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed #ffe5d88c;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.gate label {
+  border-color: #d79791;
+}
+.gate .primary {
+  background: #bb405d;
+}
+.gate .primary:after {
+  border-color: #ffdfb9b0;
+}
+.story .night .send-wish:after,
+.night .send-wish:after {
+  border-color: #96564475;
+}
+.story main > .row:not(.stars) > button:not([aria-pressed="true"]) {
+  background: #fffaf0de;
+}
+.story .sky .fleck {
+  opacity: 0.44;
+}
+.gate .sky .fleck {
+  opacity: 0.58;
+}
+.note:before,
+.print:before,
+.wish-paper:before {
+  clip-path: polygon(
+    0 2%,
+    100% 0,
+    98% 18%,
+    100% 26%,
+    98% 37%,
+    100% 51%,
+    98% 64%,
+    100% 78%,
+    98% 89%,
+    100% 100%,
+    0 98%,
+    2% 84%,
+    0 70%,
+    2% 58%,
+    0 43%,
+    2% 32%,
+    0 20%,
+    2% 12%
+  );
+}
+.gate .bunny,
+.art .bunny {
+  filter: drop-shadow(0 7px 5px #9a61461a);
+}
+.story header .music button {
+  background: none;
+}
+.story .letter {
+  padding-top: 40px;
+}
+.gate button svg,
+.story button svg.lucide {
+  stroke-linecap: round;
+  stroke-width: 1.85;
+  rotate: -3deg;
+}
+.story main .print .front {
+  border-radius: 2px;
+}
+.story main .print .front:focus-visible {
+  outline-offset: 1px;
+}
+.print .photo .scene,
+dialog .photo .scene,
+.floating-prints .scene {
+  inset: -0.7%;
+  height: 101.4%;
+  width: 101.4%;
+}
+.night .floating-prints > div {
+  padding-bottom: 18px;
+}
+.night .floating-prints > div:after {
+  content: "♡";
+  position: absolute;
+  bottom: 0;
+  color: #ab576a;
+  font: 17px serif;
+  left: 44%;
+}
+.night .floating-prints > div {
+  position: relative;
+}
+@media (max-width: 500px) {
+  .chapter-5 main > .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+  .chapter-5 main > .row button {
+    padding: 10px 6px;
+    font-size: 15px;
+  }
+  .gate .sky .fleck {
+    opacity: 0.4;
+  }
+  .gate .sky > .motif-rose {
+    bottom: -3vw;
+  }
+  .chapter-3 .note,
+  .chapter-4 .note {
+    width: 94%;
+  }
+  .chapter-2 .party .sticker {
+    left: -5vw;
+    top: 24%;
+  }
+  .chapter-2 .party .sticker + .sticker {
+    right: -5vw;
+    top: 30%;
+  }
+}

@@ -1,3 +1,7 @@
+import cake from "./assets/cake.webp";
+import "./details.css";
+import { Night, Finale } from "./Night";
+import { play, touch } from "./sound";
 import {
   lazy,
   Suspense,
@@ -11,15 +15,14 @@ import {
   Map,
   Lock,
   Heart,
-  Star,
   ChevronLeft,
   RotateCcw,
   ArrowRight,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { z } from "zod";
-import { Sky, Bunny } from "./Art";
-import { Gallery, AudioBar, Photo } from "./Media";
+import { Sky, Bunny, Stationery, Sticker } from "./Art";
+import { Gallery, AudioBar } from "./Media";
 import { Games } from "./Games";
 import type { Data } from "./schema";
 import type { Bytes } from "./vault";
@@ -69,11 +72,11 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
     }
     return fresh;
   });
+  const [smoking, smoke] = useState(false);
   const [opening, fold] = useState(false);
   const [map, show] = useState(false),
     [toast, say] = useState(""),
     [opened, open] = useState(false),
-    [message, reveal] = useState(""),
     [replay, repeat] = useState(0);
   const n = p.page === 7 && !d.bonus.room ? 6 : p.page,
     night = n >= 6,
@@ -82,7 +85,17 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
     hits = useRef(0),
     code = useRef(0);
   useEffect(() => {
+    if (n === 2 && !opened) play("spark");
+    if (n === 4 && opened) {
+      play("pen");
+      const t = setTimeout(() => play("pen"), 1100);
+      return () => clearTimeout(t);
+    }
+  }, [n, opened]);
+  useEffect(() => {
     if (!opening) return;
+    play("wax");
+    touch(12);
     const t = setTimeout(
       () => {
         open(true);
@@ -104,6 +117,17 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
     },
     [reduce],
   );
+  useEffect(() => {
+    if (!smoking) return;
+    const timer = setTimeout(
+      () => {
+        smoke(false);
+        burst();
+      },
+      reduce ? 0 : 1070,
+    );
+    return () => clearTimeout(timer);
+  }, [smoking, reduce, burst]);
   const egg = useCallback((id: Progress["eggs"][number], m: string) => {
     say(m);
     save((v) => (v.eggs.includes(id) ? v : { ...v, eggs: add(v.eggs, id) }));
@@ -134,6 +158,11 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
       "a",
     ];
     function press(e: KeyboardEvent) {
+      if (
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLInputElement
+      )
+        return;
       if (e.key === "Escape") show(false);
       if (e.key === seq[code.current]) code.current++;
       else code.current = 0;
@@ -179,9 +208,10 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
             complete: page > n ? add(p.complete, n) : p.complete,
           },
     );
+    smoke(false);
     fold(false);
     open(false);
-    reveal("");
+
     show(false);
     repeat((v) => v + 1);
     window.scrollTo(0, 0);
@@ -215,13 +245,16 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
     <MotionConfig reducedMotion={reduce ? "always" : "never"}>
       <div
         className={
-          "story " +
+          "story chapter-" +
+          n +
+          " " +
+          (n === 2 && (!opened || smoking) ? "dim " : "") +
           (night ? "night " : "") +
           (d.settings.theme === "Tím" ? "purple " : "") +
           (reduce ? "still" : "")
         }
       >
-        <Sky />
+        {night ? <Night sky={d.settings.sky} /> : <Sky />}
         <header>
           <button onClick={() => show(!map)} aria-label="Bản đồ hành trình">
             <Map />
@@ -291,11 +324,9 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
             ))}
           {n === 2 && (
             <>
-              <div className="balloons" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
+              <div className="party" aria-hidden="true">
+                <Sticker name="balloons" />
+                <Sticker name="balloons" />
               </div>
               <h1>
                 {b.greeting}
@@ -307,14 +338,48 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
                 disabled={opened}
                 aria-label="Thổi nến"
                 onClick={() => {
+                  play("wind");
+                  touch(18);
+                  smoke(true);
                   open(true);
-                  burst();
                 }}
               >
-                <i />
-                <i />
-                <i />
-                <span>♡　♡　♡</span>
+                <img alt="" draggable={false} src={cake} />
+                {[0, 1, 2].map((i) => (
+                  <i key={i} className={"wick wick" + i}>
+                    <svg
+                      viewBox="0 0 32 52"
+                      className="flame"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill="#ffa833"
+                        stroke="#ffb451"
+                        d="M16 50C-5 47 2 24 18 2C15 17 40 35 22 48Q21 50 16 50Z"
+                      />
+                      <path
+                        fill="#fff5ac"
+                        d="M15 50Q-1 42 16 16C14 30 32 37 19 49Z"
+                      />
+                      <path fill="#fffcea" d="M16 48Q8 46 16 29Q26 45 16 48" />
+                    </svg>
+                    {smoking && (
+                      <svg
+                        className="smoke"
+                        viewBox="0 0 50 118"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d={
+                            i === 1
+                              ? "M25 115C-10 82 59 67 19 44Q-9 18 39 0"
+                              : "M25 115C50 80 1 64 20 48S51 29 16 0"
+                          }
+                        />
+                      </svg>
+                    )}
+                  </i>
+                ))}
               </button>
               <p>{opened ? b.wish : "Chạm vào nến để thổi nhé!"}</p>
               {next("Xem kỷ niệm")}
@@ -334,7 +399,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
                   aria-label="Bóc thư"
                   onClick={() => fold(true)}
                 >
-                  <Bunny open={opening} />
+                  <Stationery open={opening} />
                 </button>
                 <h1>Lá thư cho chị</h1>
                 <button className="primary" onClick={() => fold(true)}>
@@ -344,6 +409,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
             ) : (
               <>
                 <section className="note letter">
+                  <Sticker name="rose" extra="petal-seal" />
                   {[
                     ...d.letter.body.split("\n"),
                     d.letter.signature,
@@ -358,7 +424,9 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
                       {line || " "}
                     </motion.div>
                   ))}
-                  {d.letter.voice && <AudioBar book={book} voice />}
+                  {d.letter.voice && (
+                    <AudioBar book={book} voice={d.letter.voice} />
+                  )}
                 </section>
                 <button onClick={() => open(false)}>Đọc lại</button>
                 {next("Chơi một chút")}
@@ -378,48 +446,14 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
             </>
           )}
           {n === 6 && (
-            <>
-              <h1>{opened ? b.recipient : "Một điều ước cuối"}</h1>
-              <div className="row stars">
-                {b.stars.map((a, i) => (
-                  <button
-                    key={a.id}
-                    aria-label={"Ngôi sao " + (i + 1)}
-                    onClick={() => reveal(a.text)}
-                  >
-                    <Star fill="currentColor" />
-                  </button>
-                ))}
-              </div>
-              <p>
-                {message ||
-                  (b.stars.length ? "Chạm vào từng ngôi sao nhé." : "♡")}
-              </p>
-              {opened ? (
-                <>
-                  <h2>{b.final}</h2>
-                  <div className="row mini">
-                    {d.memories.slice(0, 3).map((m, i) => (
-                      <Photo
-                        key={m.id}
-                        book={book}
-                        id={m.thumb || m.image}
-                        i={i}
-                        title={m.title}
-                      />
-                    ))}
-                  </div>
-                  <button onClick={() => replayDialog.current?.showModal()}>
-                    Xem lại chuyện đôi mình
-                  </button>
-                  {d.bonus.room && next("Phòng quà")}
-                </>
-              ) : (
-                <button className="primary" onClick={wish}>
-                  Ước một điều
-                </button>
-              )}
-            </>
+            <Finale
+              book={book}
+              opened={opened}
+              launch={wish}
+              restart={() => replayDialog.current?.showModal()}
+              bonus={() => go(7)}
+              reduce={!!reduce}
+            />
           )}
           {n === 7 && d.bonus.room && (
             <Suspense fallback={<p>Đang mở hộp quà…</p>}>
@@ -434,9 +468,9 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
         >
           <form method="dialog">
             <div className="keepsake">
-              <Star size={20} />
-              <Heart size={42} fill="currentColor" />
-              <Star size={20} />
+              <Sticker name="twinkle" />
+              <Sticker name="heart" />
+              <Sticker name="twinkle" />
             </div>
             <h2 id="replay-title">Mình đọc lại từ đầu nhé?</h2>
             <p>
@@ -467,7 +501,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
             <ChevronLeft />
           </button>
           <button aria-label="Nhãn thỏ" onClick={() => egg("joke", s.joke)}>
-            🐇
+            <Sticker name="rabbit" />
           </button>
           <button
             aria-label="Trái tim"
@@ -481,7 +515,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
               }
             }}
           >
-            <Heart />
+            <Sticker name="heart" />
           </button>
           <button aria-label="Xem lại chương" onClick={() => go(n)}>
             <RotateCcw />

@@ -104,6 +104,7 @@ async function main() {
       return id;
     }
     data.settings.music = await audio(data.settings.music);
+    for (const m of data.memories) m.voice = await audio(m.voice);
     data.letter.voice = await audio(data.letter.voice);
   }
   const password = await ask("Mật khẩu mới (từ 16 ký tự) ");

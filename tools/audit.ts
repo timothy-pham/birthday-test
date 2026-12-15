@@ -22,6 +22,21 @@ async function audit(dir: string) {
         "6c9d80df65fb4b0f9c5dd823f2370c15e1424e79db9c6e2a8d0ecefa2e3b2cc1"
     )
       continue;
+    if (
+      built &&
+      /^assets\/foley-[\w-]+\.mp3$/.test(name) &&
+      createHash("sha256").update(b).digest("hex") ===
+        "b193de50ef70b701912d87a2ae64dfbfb67b4afeacb934775fb9aa0672f7eba0"
+    )
+      continue;
+    const artwork =
+      /^assets\/(album|cake|bunny|night|sheet)-[\w-]+\.webp$/.exec(name);
+    if (
+      built &&
+      artwork &&
+      b.equals(await readFile("src/assets/" + artwork[1] + ".webp"))
+    )
+      continue;
     if (name === "encrypted/v1.json" && b.length < 200) {
       header.parse(JSON.parse(b.toString()));
       continue;

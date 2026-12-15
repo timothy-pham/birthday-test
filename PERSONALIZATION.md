@@ -10,6 +10,8 @@
 6. **Quà thêm** mặc định tắt. Điền lời chứng nhận để bật tải PNG sau bốn trò. Bật phòng quà để hiện lối vào sau điều ước. Bật riêng bộ sưu tập và đồng hồ, thêm từng lý do, thư theo dịp hoặc phiếu quà. Xóa hết mục để tắt từng nhóm. Phiếu chỉ đánh dấu trong phiên.
 7. Dùng **Xem trước** để thử trực tiếp. Đóng xem trước bằng nút khóa. Hoàn tác giữ tối đa 25 bước trong bộ nhớ. Mục không hợp lệ sẽ ngăn xuất. Hãy kiểm tra mọi trang, đọc hết thư, thử màn hình nhỏ và nghe cả hai loại âm thanh.
 
+Trong thư và phần ảnh, có thể thu lời nhắn tối đa 60 giây trên máy hoặc chọn tệp có sẵn. Cho phép micrô khi thu. Nghe thử rồi xuất lại gói. Nếu không gắn tệp, người xem sẽ không thấy nút nghe. Điều ước ở chương cuối chỉ nằm trong bộ nhớ của trang.
+
 ## Tệp và bản sao
 
 - **Lưu nháp mã hóa** xuất draft.zip đầy đủ, có thể sửa sau. Giữ bản này và mật khẩu ở hai nơi an toàn. Không có cách đặt lại mật khẩu khi mất cả bản gốc.
@@ -25,7 +27,7 @@ ffmpeg -i private-content/goc.wav -map_metadata -1 -vn -b:a 128k private-content
 
 ## Mã hóa và cập nhật
 
-Tạo `private-content/` nếu chưa có. Đặt **encrypted.zip** vào đó. Chạy `npm run prepare:gift`, nhập mật khẩu khi được hỏi. Lệnh kiểm tra xác thực các tệp, chuyển gói trước vào thư mục cu-… riêng rồi đặt gói mới vào public/encrypted. Không cần giải nén thủ công. Khởi động lại Vite sau khi thay gói. Xem lại bản phát hành và làm theo [hướng dẫn bản riêng](README.md#bản-riêng-trên-máy). GitHub Pages của kho này chỉ phục vụ bản minh họa.
+Tạo `private-content/` nếu chưa có. Đặt **encrypted.zip** vào đó. Chạy `npm run prepare:gift`, nhập mật khẩu khi được hỏi. Lệnh kiểm tra xác thực các tệp, chuyển gói trước vào thư mục cu-… riêng rồi đặt gói mới vào public/encrypted. Không cần giải nén thủ công. Khởi động lại Vite sau khi thay gói. Xem lại bản phát hành và làm theo [hướng dẫn đăng gói mã hóa](README.md#github-pages).
 
 Để đổi mật khẩu, khôi phục nháp bằng mật khẩu cũ, thay trường mật khẩu, xuất nháp mới và ZIP mới. Kiểm tra mở lại được bằng mật khẩu mới trước khi đăng. Mỗi lần xuất tạo phiên bản tiến trình mới. Gửi mật khẩu qua kênh riêng.
 

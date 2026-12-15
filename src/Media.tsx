@@ -1,5 +1,16 @@
+import { play, setSound } from "./sound";
+import { Scratch } from "./Scratch";
 import { useEffect, useRef, useState } from "react";
-import { Music, Pause, X, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Music,
+  Pause,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  CassetteTape,
+  Rotate3d,
+  MapPin,
+} from "lucide-react";
 import { Scenery } from "./Scenery";
 import { motion } from "motion/react";
 import { mime } from "./vault";
@@ -32,16 +43,25 @@ function useFile(book: Session, id: string) {
 }
 export function AudioBar({
   book,
-  voice = false,
+  voice = "",
 }: {
   book: Session;
-  voice?: boolean;
+  voice?: string;
 }) {
-  const id = voice ? book.data.letter.voice : book.data.settings.music;
+  const id = voice || book.data.settings.music;
   const [started, start] = useState(false),
     [on, toggle] = useState(false),
     [volume, change] = useState(0.45),
     [failed, fail] = useState(false);
+  useEffect(() => {
+    if (!voice) setSound(on, volume);
+  }, [on, volume, voice]);
+  useEffect(
+    () => () => {
+      if (!voice) setSound(false, 0);
+    },
+    [voice],
+  );
   const { url, reload } = useFile(book, started ? id : ""),
     audio = useRef<HTMLAudioElement>(null);
   useEffect(() => {
@@ -61,18 +81,19 @@ export function AudioBar({
     };
   }, [url, on, id]);
   useEffect(() => {
-    const a = audio.current!,
-      timer = setInterval(() => {
-        a.volume += (volume - a.volume) * 0.25;
-        if (Math.abs(volume - a.volume) < 0.01) {
-          a.volume = volume;
-          clearInterval(timer);
-        }
-      }, 40);
+    const a = audio.current!;
+    let tries = 0;
+    const timer = setInterval(() => {
+      a.volume += (volume - a.volume) * 0.25;
+      if (++tries > 30 || Math.abs(volume - a.volume) < 0.01) {
+        a.volume = volume;
+        clearInterval(timer);
+      }
+    }, 40);
     return () => clearInterval(timer);
   }, [volume, on, url]);
   return (
-    <span className="music">
+    <span className={voice ? "music voice" : "music"}>
       <audio
         ref={audio}
         preload="none"
@@ -85,10 +106,14 @@ export function AudioBar({
         }
       />
       <button
+        title={
+          voice ? "Lời nhắn thoại" : "Bật hoặc tắt nhạc và âm thanh tương tác"
+        }
         aria-label={
           voice ? "Lời nhắn thoại" : on ? "Tạm dừng nhạc" : "Phát nhạc"
         }
         onClick={() => {
+          if (!voice) setSound(!on, volume);
           start(true);
           if (url === "!") {
             reload();
@@ -98,8 +123,8 @@ export function AudioBar({
           toggle(!on);
         }}
       >
-        {on && url !== "!" ? <Pause /> : <Music />}
-        {voice && "Nghe lời nhắn"}
+        {on && url !== "!" ? <Pause /> : voice ? <CassetteTape /> : <Music />}
+        {voice && (on ? "Tạm dừng" : "Bấm để nghe em kể")}
       </button>
       {on && (
         <input
@@ -164,6 +189,8 @@ export function Gallery({
     [pos, select] = useState(-1),
     dialog = useRef<HTMLDialogElement>(null),
     [zoom, toggle] = useState(false);
+  const [back, flip] = useState(""),
+    [developed, develop] = useState<string[]>([]);
   const list = [...book.data.memories];
   if (mode === 1) list.sort((a, b) => a.date.localeCompare(b.date));
   const current = list[pos];
@@ -178,13 +205,13 @@ export function Gallery({
     move(i);
   }
   function move(i: number) {
+    play("shutter");
     select((i + list.length) % list.length);
     toggle(false);
   }
   useEffect(() => {
     if (current) {
       dialog.current?.showModal();
-      if (current.secret) egg("photo", current.secret);
     } else dialog.current?.close();
   }, [current, egg]);
   return (
@@ -192,7 +219,14 @@ export function Gallery({
       <h1>Ký ức đôi mình</h1>
       <div className="row">
         {["Ảnh lấy liền", "Dòng thời gian", "Thước phim"].map((v, i) => (
-          <button key={i} aria-pressed={mode === i} onClick={() => set(i)}>
+          <button
+            key={i}
+            aria-pressed={mode === i}
+            onClick={() => {
+              set(i);
+              flip("");
+            }}
+          >
             {v}
           </button>
         ))}
@@ -200,9 +234,17 @@ export function Gallery({
       {!list.length && <p>Trang này đang chờ những bức ảnh đầu tiên.</p>}
       <div className={"album mode" + mode}>
         {list.map((m, i) => (
-          <motion.button
+          <motion.article
             key={m.id}
-            className="print"
+            className={
+              "print " +
+              (back === m.id ? "turned" : "") +
+              (m.secret && !developed.includes(m.id) ? " developing" : "")
+            }
+            onMouseEnter={() => {
+              if (m.secret)
+                develop((v) => (v.includes(m.id) ? v : [...v, m.id]));
+            }}
             style={{ rotate: mode ? 0 : ((i * 73 + 1) % 11) - 5 }}
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -210,27 +252,61 @@ export function Gallery({
             drag={mode === 0}
             dragConstraints={{ top: -20, left: -20, right: 20, bottom: 20 }}
             dragSnapToOrigin
-            onClick={() => openPhoto(i)}
           >
-            <Photo
-              book={book}
-              id={m.thumb || m.image}
-              i={scene(i)}
-              title={m.title}
-            />
-            <span>
-              <b>{m.title}</b>
-              {m.caption}
-              {mode === 1 && (
-                <>
-                  <br />
-                  {m.date.split("-").reverse().join("/")}
-                  <br />
-                  {m.description}
-                </>
-              )}
-            </span>
-          </motion.button>
+            <div className="sheet">
+              <button
+                className="front"
+                inert={back === m.id}
+                onClick={() => {
+                  develop((v) => (v.includes(m.id) ? v : [...v, m.id]));
+                  openPhoto(i);
+                }}
+              >
+                <Photo
+                  book={book}
+                  id={m.thumb || m.image}
+                  i={scene(i)}
+                  title={m.title}
+                />
+                <span>
+                  <b>{m.title}</b>
+                  {m.caption}
+                  {mode === 1 && (
+                    <>
+                      <br />
+                      {m.date.split("-").reverse().join("/")}
+                      <br />
+                      {m.description}
+                    </>
+                  )}
+                </span>
+              </button>
+              <div className="reverse" inert={back !== m.id}>
+                <b>{m.title}</b>
+                {m.date && <time>{m.date.split("-").reverse().join("/")}</time>}
+                {m.place && (
+                  <span>
+                    <MapPin size={14} /> {m.place}
+                  </span>
+                )}
+                <p>{m.description || m.caption || "♡"}</p>
+                {m.voice && back === m.id && (
+                  <AudioBar book={book} voice={m.voice} />
+                )}
+              </div>
+            </div>
+            <button
+              className="flip"
+              aria-label={back === m.id ? "Xem mặt trước" : "Lật mặt sau"}
+              onClick={() => {
+                play("wax");
+                flip(back === m.id ? "" : m.id);
+              }}
+            >
+              <Rotate3d size={17} />
+              {back === m.id ? "Xem ảnh" : "Lật ảnh"}
+            </button>
+          </motion.article>
         ))}
       </div>
       <dialog
@@ -284,7 +360,14 @@ export function Gallery({
             <h2>{current.title}</h2>
             {current.caption}
             <p>{current.description}</p>
-            {current.secret && <p>♡ {current.secret}</p>}
+            {current.secret && (
+              <Scratch
+                key={"scratch-" + current.id}
+                onReveal={() => egg("photo", current.secret)}
+              >
+                <p>♡ {current.secret}</p>
+              </Scratch>
+            )}
             <button aria-label="Ảnh trước" onClick={() => move(pos - 1)}>
               <ChevronLeft />
             </button>

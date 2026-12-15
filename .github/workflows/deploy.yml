@@ -21,10 +21,16 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - name: Tải gói có ảnh hoặc âm thanh nếu được cấu hình
+        if: vars.OLU_GIFT_RELEASE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIFT_TAG: ${{ vars.OLU_GIFT_RELEASE }}
+        run: gh release download "$GIFT_TAG" --pattern encrypted.zip
       - name: Kiểm tra và nạp gói mã hóa
         run: npx tsx tools/pages.ts
         env:
-          OLU_ENCRYPTED_ZIP: ${{ secrets.OLU_ENCRYPTED_ZIP }}
+          OLU_ENCRYPTED_ZIP: ${{ vars.OLU_GIFT_RELEASE != '' && 'release' || secrets.OLU_ENCRYPTED_ZIP }}
       - run: npm run build
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run e2e

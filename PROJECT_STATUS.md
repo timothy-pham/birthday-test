@@ -1,18 +1,7 @@
-# Tình trạng ngày 15/12/2026
+# Tình trạng dự án
 
-## Đã hoàn thành trên máy
+GitHub Pages phục vụ bản nhận quà đã mã hóa. Bản mẫu và trình soạn chạy riêng trên máy. Trang có sáu chương, tranh màu nước, âm thanh tương tác, ảnh lật, thư, trò chơi, thẻ cào và đèn trời. Có thể thay tranh bằng ảnh và gắn ghi âm trong trình soạn.
 
-- Đã kiểm tra Git và sao chép kho công khai trống về thư mục dự án. Nhánh main, origin đúng kho timothy-pham/birthday-test. Không có kiến trúc cũ cần giữ.
-- Đã triển khai màn hình khóa, lời mời, bánh sinh nhật, ba chế độ ảnh, thư, bốn trò, bầu trời điều ước, bản đồ, bí mật, nhạc, lưu tiến trình theo gói và khóa lại. Tranh thỏ, phong cảnh và nhạc chung là minh họa. Dữ liệu mẫu ở tools/sample.json.
-- Dùng một cấu hình JSON phiên bản 1 để cập nhật đồng bộ. Trình soạn riêng, xem trước, xử lý ảnh, sao lưu, khôi phục, xuất mã hóa, CLI và quy trình Pages đã có. Dùng Dancing Script cho chữ viết tay vì có bộ ký tự tiếng Việt. Ba bộ phông tiếng Việt đều có trong bản dựng.
-- Các tính năng thêm đều tắt ban đầu. Phòng quà có đồng hồ theo lịch và múi giờ, lý do yêu, thư theo dịp, phiếu quà và bộ sưu tập. Có chứng nhận PNG sau bốn trò. Thổi nến bằng chạm, nhấp hoặc bàn phím. Không yêu cầu quyền micrô.
+Bản đồ sao mô phỏng vị trí thiên thể theo thời gian và tọa độ trung tâm thành phố. Đường nối chòm sao và phong cảnh mang tính minh họa. Bản đồ không tính thời tiết hay ánh sáng đô thị.
 
-## Đã thử
-
-Chạy npm run qa bằng Node 22.14. ESLint, TypeScript, 4 ca Vitest, dựng tĩnh, kiểm tra tệp và 12 ca Playwright đều đạt. Đã kiểm tra màn khóa ở 320, 375, 390, 768, 1024 và 1440 px, xem ảnh chụp sáu chương ở 375 px và thử hành trình hẹp 320 px. Các ca trình duyệt dùng Chromium, Firefox, WebKit, gồm thao tác chạm, bàn phím, giảm chuyển động, tên dài, trò chơi 15 giây, phát nhạc, bí mật, ảnh lỗi, phòng quà, tải chứng nhận, xem trước và khôi phục bản nháp. CLI đã tạo và cài gói mẫu trong thư mục tạm. Không có lỗi nghiêm trọng khi dựng. Rollup có cảnh báo chỉ thị và chú thích của thư viện. Xem chi tiết ở SECURITY.md.
-
-## Còn lại và giới hạn
-
-- GitHub Pages đã được bật với nguồn GitHub Actions. Chỉ dist-demo được phép đăng lên Pages. Bản riêng tách khỏi Git. Bản dựng thường sẽ khóa khi thiếu gói.
-- Chưa thử trên iPhone, Android hoặc Safari thực tế, mạng chậm thực, thư viện ảnh lớn hay mọi tổ hợp thiết bị và chiều rộng. WebKit dùng JPEG khi không xuất được WebP. Cắt ảnh hiện là cắt vuông giữa ảnh. Âm thanh cần nén trước nếu cần. Không hỗ trợ video, ghi âm trực tiếp hay thổi bằng micrô. Không có ca kiểm tra từ chối micrô vì ứng dụng không xin quyền này.
-- Kho công khai chỉ có mẫu. Ba chế độ dùng chín tranh khác nhau khi chưa chọn ảnh, kèm gợi ý vuốt và thiệp xác nhận xem lại. Kiểm tra album, âm lượng và thiết bị nhận trước khi gửi. Làm theo PERSONALIZATION.md và README.md.
+Kiểm thử cục bộ gồm kiểm tra kiểu, ESLint, Vitest và Playwright trên Chromium, Firefox và WebKit. 16 ca trình duyệt đạt, hai ca thu âm mô phỏng được bỏ qua ngoài Chromium. Đã thử từ chối micrô trên cả ba trình duyệt. Kích thước điện thoại và thao tác chạm được mô phỏng. Cần thiết bị thật để cảm nhận độ rung.

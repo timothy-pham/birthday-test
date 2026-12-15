@@ -1,3 +1,5 @@
+import { Sticker } from "./Art";
+import { play as effect, touch } from "./sound";
 import { useEffect, useRef, useState } from "react";
 import type { Data } from "./schema";
 function Catch({ finish }: { finish: (n: number) => void }) {
@@ -7,6 +9,8 @@ function Catch({ finish }: { finish: (n: number) => void }) {
   const [drops] = useState(() =>
     Array.from({ length: 30 }, () => 8 + Math.random() * 84),
   );
+  const finished = useRef(finish);
+  finished.current = finish;
   useEffect(() => {
     const t = performance.now(),
       seen = new Set<number>();
@@ -14,18 +18,22 @@ function Catch({ finish }: { finish: (n: number) => void }) {
       const ms = performance.now() - t;
       if (ms >= 15000) {
         clearInterval(timer);
-        finish(points.current);
+        finished.current(points.current);
         return;
       }
       drops.forEach((x, i) => {
         const y = (ms - 470 * i) / 20;
         if (y > 78 && y < 94 && Math.abs(basket.current - x) < 12) seen.add(i);
       });
+      if (seen.size > points.current) {
+        effect("pop");
+        touch(8);
+      }
       points.current = seen.size;
       set(ms);
     }, 33);
     return () => clearInterval(timer);
-  }, [drops, finish]);
+  }, [drops]);
   function slide(x: number) {
     basket.current = Math.max(7, Math.min(93, x));
   }
@@ -62,12 +70,14 @@ function Catch({ finish }: { finish: (n: number) => void }) {
             y >= 0 &&
             y < 96 && (
               <span key={i} style={{ left: x + "%", top: y + "%" }}>
-                ♥
+                <Sticker name="heart" />
               </span>
             )
           );
         })}
-        <span style={{ left: basket.current + "%", top: "85%" }}>🧺</span>
+        <span style={{ left: basket.current + "%", top: "85%" }}>
+          <Sticker name="basket" />
+        </span>
       </div>
     </>
   );
@@ -112,9 +122,17 @@ export function Games({
           </button>
         ))}
       </div>
-      <section className="note">
+      <section
+        className="note"
+        onClick={(e) => {
+          if ((e.target as Element).closest("button")) effect("pop");
+        }}
+      >
         {game < 0 ? (
-          "Chọn một trò để bắt đầu nhé!"
+          <>
+            <Sticker name="gift" extra="game-gift" />
+            <p>Chọn một trò để bắt đầu nhé!</p>
+          </>
         ) : result ? (
           <>
             <h2>{result}</h2>
@@ -201,7 +219,9 @@ export function Games({
       </section>
       {done.length === 4 && (
         <>
-          <h2>🏆 {g.award}</h2>
+          <h2>
+            <Sticker name="bow" /> {g.award}
+          </h2>
           {d.bonus.certificate && (
             <button
               onClick={async () => {

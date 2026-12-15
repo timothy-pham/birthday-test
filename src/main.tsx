@@ -1,18 +1,13 @@
+import "./style.css";
+import { touch } from "./sound";
 import { Component, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  Eye,
-  EyeOff,
-  KeyRound,
-  LockKeyhole,
-  ArrowRight,
-  Orbit,
-} from "lucide-react";
-import { Bunny, Sky } from "./Art";
+import { Eye, EyeOff, LockKeyhole, ArrowRight } from "lucide-react";
+import { Bunny, Sky, Sticker } from "./Art";
 import { reader, unlock } from "./vault";
 import { validate } from "./schema";
 import { Story, type Session } from "./Story";
-import "./style.css";
+
 declare const __DEMO__: boolean;
 class Boundary extends Component<{ children: ReactNode }> {
   state = { failed: false };
@@ -49,7 +44,7 @@ function App() {
       <Sky />
       <header>
         <span className="brand">
-          <Orbit /> Our Little Universe
+          <Sticker name="planet" /> Our Little Universe
         </span>
         {__DEMO__ && <small>Bản minh họa</small>}
       </header>
@@ -101,7 +96,10 @@ function App() {
                   : await unlock(input.value, reader(c.signal));
                 input.value = "";
                 await new Promise((r) => setTimeout(r, 600));
-                if (!c.signal.aborted) set(result);
+                if (!c.signal.aborted) {
+                  touch(14);
+                  set(result);
+                }
               } catch (err) {
                 if (!c.signal.aborted) {
                   warn(
@@ -116,7 +114,7 @@ function App() {
             }}
           >
             <label>
-              <KeyRound size={20} />
+              <Sticker name="key" />
               <input
                 name="pass"
                 aria-label="Mật khẩu"
@@ -150,7 +148,11 @@ function App() {
           </form>
         </div>
       </main>
-      <footer>✦　♡　✦</footer>
+      <footer>
+        <Sticker name="twinkle" />
+        <Sticker name="heart" />
+        <Sticker name="twinkle" />
+      </footer>
     </div>
   );
 }

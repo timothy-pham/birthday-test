@@ -24,6 +24,8 @@ export const schema = z
       item.extend({
         image: str,
         thumb: str,
+        place: str.default(""),
+        voice: str.default(""),
         date,
         title: required,
         caption: str,
@@ -63,6 +65,17 @@ export const schema = z
       theme: z.enum(["Hồng", "Tím"]),
       music: str,
       motion: z.boolean(),
+      sky: z
+        .object({
+          label: required,
+          stars: z
+            .array(z.tuple([z.number(), z.number(), z.number()]))
+            .max(5000),
+          lines: z
+            .array(z.tuple([z.number(), z.number(), z.number(), z.number()]))
+            .max(1500),
+        })
+        .optional(),
     }),
     bonus: z.object({
       room: z.boolean(),
@@ -91,7 +104,7 @@ export function refs(d: Data) {
   return [
     ...new Set(
       [
-        ...d.memories.flatMap((m) => [m.image, m.thumb]),
+        ...d.memories.flatMap((m) => [m.image, m.thumb, m.voice]),
         d.settings.music,
         d.letter.voice,
         ...d.bonus.letters.map((x) => x.image),

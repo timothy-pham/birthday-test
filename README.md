@@ -1,6 +1,6 @@
 # Our Little Universe
 
-Một cuốn sổ sinh nhật tương tác bằng tiếng Việt, chạy tĩnh trên GitHub Pages. React, TypeScript và Vite dựng giao diện. Motion, Canvas Confetti, Lucide và âm thanh HTML tạo chuyển động, pháo giấy, biểu tượng và nhạc. Trình soạn thảo chỉ chạy trên máy của người tặng.
+Một cuốn sổ sinh nhật tương tác bằng tiếng Việt, chạy tĩnh trên GitHub Pages. React, TypeScript và Vite dựng giao diện. Motion, Canvas Confetti, Lucide, Howler và âm thanh HTML tạo chuyển động, pháo giấy, biểu tượng và nhạc. Trình soạn thảo chỉ chạy trên máy của người tặng.
 
 ## Chạy trên máy
 
@@ -33,19 +33,24 @@ Mở địa chỉ Vite kèm `/birthday-test/`. Bản phát hành không có trì
 - `BASE_PATH=/birthday-test/ npm run build` kiểm tra public, dựng dist rồi kiểm tra lại dist.
 - `npm run e2e` dùng bản dựng ở đường dẫn con trên, cổng 5199 và 5200. Các ca kiểm thử cấp dữ liệu giả trong trình duyệt, không cần mật khẩu thật.
 
-## GitHub Pages chỉ đăng bản minh họa
+## GitHub Pages
 
-[Trang công khai](https://timothy-pham.github.io/birthday-test/) dùng dữ liệu giả trong tools/sample.json. Nhập chuỗi bất kỳ để xem. Không nhập mật khẩu thật. Quy trình chạy khi đẩy main, kiểm tra bản nhận quà và trình soạn, sau đó dựng riêng dist-demo, chỉ chép giai điệu minh họa và kiểm tra danh sách tệp trước khi đăng. Không đưa private-content, public/encrypted, dist hay bản sao ZIP vào Git.
+[Trang nhận quà](https://timothy-pham.github.io/birthday-test/) yêu cầu mật khẩu để giải mã trong trình duyệt. GitHub Actions chỉ nhận gói đã mã hóa. Không đưa mật khẩu, bản nháp, tệp gốc hoặc dữ liệu đã giải mã lên GitHub.
+
+Sau khi xuất từ trình soạn, đặt gói vào `private-content/encrypted.zip`. Chạy `npm run prepare:gift`, nhập mật khẩu trên máy rồi kiểm tra bằng `npm run build && npm run preview`. Với gói nhỏ hơn 35 KiB và chưa cấu hình biến OLU_GIFT_RELEASE, dùng GitHub CLI đã đăng nhập trong kho này.
 
 ```sh
-BASE_PATH=/birthday-test/ npm run build:demo
-BASE_PATH=/birthday-test/ npx vite preview --outDir dist-demo
+base64 < private-content/encrypted.zip | gh secret set OLU_ENCRYPTED_ZIP
 ```
 
-Để cập nhật bản mẫu, kiểm tra các thay đổi bằng `git status --short` và `git diff --cached --stat`, ghi nhận mã nguồn đã kiểm tra rồi chạy `git push origin main`. Theo dõi bằng `gh run watch`. Trong phần cài đặt Pages, chọn GitHub Actions làm nguồn.
+Với gói lớn có ảnh hoặc ghi âm, chỉ khi đồng ý công khai bản mã, có thể tạo bản phát hành chứa ZIP đã mã hóa. Biến này được ưu tiên cho đến khi xóa bằng `gh variable delete OLU_GIFT_RELEASE`.
 
-## Bản riêng trên máy
+```sh
+tag="gift-$(date +%s)"
+gh release create "$tag" private-content/encrypted.zip --title "Quà đã mã hóa" --notes "Gói được mã hóa trên máy."
+gh variable set OLU_GIFT_RELEASE --body "$tag"
+```
 
-Chỉ chạy `npm run prepare:gift` khi muốn thay gói cục bộ. Dùng `npm run build && npm run preview` để xem bản nhận quà ở đường dẫn gốc. Chỉ triển khai thư mục dist riêng sau khi chủ quà cho phép. Nếu có bản dựng tách biệt trong private-content/site, dùng `npx vite preview --outDir private-content/site --host 127.0.0.1 --port 5211` để mở lại trên máy.
+Trong Settings → Pages chọn GitHub Actions. Đẩy thay đổi đã kiểm tra lên main. Nếu chỉ cập nhật gói, dùng `git commit --allow-empty -m "Cập nhật quà đã mã hóa"` rồi `git push origin main`. Theo dõi bằng `gh run watch`. Kiểm tra trang trong cửa sổ riêng tư với mật khẩu sai, đúng và sau khi tải lại. Bất kỳ ai cũng có thể tải bản mã để thử mật khẩu ngoại tuyến.
 
-Xem [tình trạng dự án](PROJECT_STATUS.md) để biết phạm vi kiểm thử và phần còn lại.
+Xem [tình trạng dự án](PROJECT_STATUS.md) và [bộ tranh](docs/ARTWORK.md).

@@ -36,7 +36,11 @@ export function check(data: unknown, files: Files) {
       throw Error("Thiếu tệp đa phương tiện.");
     if (
       mime(b).startsWith("audio") !==
-      [d.settings.music, d.letter.voice].includes(id)
+      [
+        d.settings.music,
+        d.letter.voice,
+        ...d.memories.map((m) => m.voice),
+      ].includes(id)
     )
       throw Error("Loại tệp không phù hợp.");
     total += b.length;

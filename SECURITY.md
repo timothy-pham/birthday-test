@@ -19,8 +19,8 @@ Dùng trình quản lý mật khẩu tạo ít nhất 16 ký tự ngẫu nhiên 
 
 Người được mở quà có thể sao chép nội dung hoặc chia sẻ mật khẩu. Đổi mật khẩu yêu cầu xuất và đăng lại toàn bộ gói, vẫn không thu hồi được các bản đã tải hoặc lịch sử Git. Mã độc trên máy, mã trang bị thay hoặc máy chủ bị chiếm có thể lấy mật khẩu. Mã hóa phía trình duyệt không cung cấp kiểm soát truy cập phía máy chủ. Không đưa vào quà nội dung mà việc lộ ra sẽ gây tổn hại nghiêm trọng.
 
-## Kết quả kiểm tra trên dữ liệu giả ngày 15/12/2026
+Mật khẩu của gói hiện hành do người tặng chọn và ngắn hơn khuyến nghị. Nên đổi trước khi thêm ảnh và giọng nói thật. Giữ mật khẩu ngoài Git và GitHub Actions.
 
-Kho từ xa ban đầu trống, không có lịch sử hay tệp đã theo dõi để kiểm tra. Không dùng dữ liệu thật. Lần chạy Node 22 đã qua kiểm tra kiểu, ESLint, 4 ca Vitest và 12 ca Playwright trên Chromium, Firefox và WebKit. Các ca kiểm tra có mật khẩu tạo ngẫu nhiên khi chạy, mật khẩu sai, bản mã bị sửa, tráo ảnh, tên đường dẫn ZIP không hợp lệ, bản sao, nhập lỗi, từ chối JSON công khai, khóa lại, tải lại và khôi phục tiến trình. Trình duyệt nhận gói giả qua chặn yêu cầu của Playwright ở đường dẫn /birthday-test/. Không thấy lỗi bảng điều khiển trong luồng chính. Thời gian từ gửi mật khẩu đúng đến chương đầu khoảng 0,8–0,9 giây trên máy phát triển, gồm 0,6 giây chuyển cảnh. Đây không phải số đo điện thoại thật.
+## Kiểm tra phát hành
 
-Kiểm tra public và dist dùng danh sách tên, cấu trúc, giới hạn và dấu hiệu dữ liệu rõ. Các kiểm tra này không thể tự chứng minh mọi byte là bản mã hợp lệ khi không có khóa. Lệnh prepare:gift xác thực gói cục bộ bằng mật khẩu trước khi thay. Luôn kiểm tra git diff --cached --stat. Chưa có kiểm toán mật mã độc lập, thử nghiệm thiết bị thật hoặc xác minh trang trực tuyến. Nếu phát hiện đã đưa dữ liệu rõ lên mạng, ngừng phát hành, báo cho người có liên quan, xử lý thu hồi và xin phép trước khi thay đổi lịch sử Git.
+Các bước kiểm tra public và dist giới hạn tên tệp, kích thước và cấu trúc. Chỉ khi có khóa mới xác thực được nội dung. Chạy `npm run prepare:gift` trên máy và xem lại `git diff --cached --stat`. Chưa có kiểm toán mật mã độc lập. Nếu lỡ đăng dữ liệu rõ, ngừng phát hành và báo cho người liên quan trước khi xử lý lịch sử Git.

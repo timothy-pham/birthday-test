@@ -1,3 +1,5 @@
+import { Sticker } from "./Art";
+import { Scratch } from "./Scratch";
 import { useEffect, useState } from "react";
 import { Temporal } from "@js-temporal/polyfill";
 import type { Session } from "./Story";
@@ -27,6 +29,7 @@ export default function Bonus({
       .until(time, { largestUnit: "year" });
   return (
     <>
+      <Sticker name="gift" extra="game-gift" />
       <h1>Phòng quà nhỏ</h1>
       {bonus.clock && diff && diff.sign >= 0 && (
         <p>
@@ -39,18 +42,24 @@ export default function Bonus({
       {bonus.collect && (
         <p>
           Bộ sưu tập của chị　
-          {eggs
-            .map(
-              (k) =>
-                ({
-                  photo: "📷",
-                  heart: "💗",
-                  joke: "🐇",
-                  code: "🌟",
-                  compliment: "🌷",
-                })[k],
-            )
-            .join(" ") || "…"}
+          {eggs.length
+            ? eggs.map((k) => (
+                <Sticker
+                  key={k}
+                  name={
+                    (
+                      {
+                        photo: "letter",
+                        heart: "heart",
+                        joke: "rabbit",
+                        code: "laugh",
+                        compliment: "rose",
+                      } as const
+                    )[k as "photo" | "heart" | "joke" | "code" | "compliment"]
+                  }
+                />
+              ))
+            : "…"}
         </p>
       )}
       {bonus.reasons.map((a, i) => (
@@ -73,20 +82,22 @@ export default function Bonus({
           style={{ background: a.color === "Hồng" ? "#ffe2e7" : "#efe1ff" }}
         >
           <h2>{a.title}</h2>
-          <p>{a.text}</p>
-          <button
-            onClick={() =>
-              set(
-                used.includes(a.id)
-                  ? used.filter((id) => id !== a.id)
-                  : [...used, a.id],
-              )
-            }
-          >
-            {used.includes(a.id)
-              ? "Đã dùng trong phiên này · Hoàn tác"
-              : "Dùng phiếu"}
-          </button>
+          <Scratch>
+            <p>{a.text}</p>
+            <button
+              onClick={() =>
+                set(
+                  used.includes(a.id)
+                    ? used.filter((id) => id !== a.id)
+                    : [...used, a.id],
+                )
+              }
+            >
+              {used.includes(a.id)
+                ? "Đã dùng trong phiên này · Hoàn tác"
+                : "Dùng phiếu"}
+            </button>
+          </Scratch>
         </section>
       ))}
       {!bonus.reasons.length &&

@@ -73,6 +73,11 @@ test("hành trình và khóa", async ({ page, browserName }) => {
   await click(page, "Tạm dừng nhạc");
   for (const mode of ["Dòng thời gian", "Thước phim", "Ảnh lấy liền"])
     await click(page, mode);
+  await page.getByRole("button", { name: "Lật mặt sau" }).first().click();
+  await expect(page.locator(".turned .reverse")).toContainText(
+    d.memories[0].description,
+  );
+  await click(page, "Xem mặt trước");
   await page.locator(".print").first().click();
   await expect(page.locator("dialog img")).toBeVisible();
   await page.keyboard.press("ArrowRight");
@@ -104,8 +109,16 @@ test("hành trình và khóa", async ({ page, browserName }) => {
   expect((await download).suggestedFilename()).toMatch(/png$/);
   await click(page, "Đến điều ước cuối");
   await click(page, "Ngôi sao 1");
+  await page.getByLabel("Điều ước của chị").fill("A_WISH_ONLY_IN_RAM");
+
   await click(page, "Ước một điều");
   await expect(page.getByText(d.birthday.final)).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => JSON.stringify(localStorage) + JSON.stringify(sessionStorage),
+    ),
+  ).not.toContain("A_WISH_ONLY_IN_RAM");
+  expect(page.url()).not.toContain("A_WISH_ONLY_IN_RAM");
   await click(page, "Xem lại chuyện đôi mình");
   await expect(
     page.getByRole("dialog", { name: "Mình đọc lại từ đầu nhé?" }),
@@ -229,6 +242,16 @@ test("quà thêm, ảnh lỗi, bản đồ và tiến trình", async ({ page }) 
   await expect(page.getByText(/Mình đã bên nhau/)).toBeVisible();
   await page.getByText("Mở khi vui").click();
   await page.getByText("Lời thư").waitFor();
+  const cover = page.locator(".scratch canvas");
+  await cover.scrollIntoViewIfNeeded();
+  const rect = (await cover.boundingBox())!;
+  await page.mouse.move(rect.x + 2, rect.y + rect.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(rect.x + rect.width - 2, rect.y + rect.height * 0.5, {
+    steps: 24,
+  });
+  await page.mouse.up();
+  await expect(cover).toHaveCount(0);
   await click(page, "Dùng phiếu");
   await expect(page.getByText(/Đã dùng trong phiên/)).toBeVisible();
   await click(page, "Bản đồ hành trình");
@@ -266,6 +289,7 @@ test("bản mẫu tách biệt, màn hình hẹp và thao tác chạm", async ({
         "data-scene",
         "6",
       );
+      await click(page, "Mở không cần cào");
       await page.keyboard.press("ArrowRight");
       await expect(page.locator("dialog .scene")).toHaveAttribute(
         "data-scene",
@@ -276,4 +300,66 @@ test("bản mẫu tách biệt, màn hình hẹp và thao tác chạm", async ({
     if (i < 6) await page.getByLabel("Tiếp theo").tap();
   }
   expect(hits).toBe(0);
+});
+test("từ chối micrô vẫn có thể chọn tệp", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: { getUserMedia: () => Promise.reject(new Error()) },
+    }),
+  );
+  await page.goto("http://127.0.0.1:5200/studio.html");
+  await click(page, "Thư tình");
+  await click(page, "Ghi âm trên máy");
+  await expect(page.getByText(/Không dùng được micrô/)).toBeVisible();
+  await expect(
+    page
+      .getByLabel("Lời nhắn thoại", { exact: true })
+      .filter({ visible: true })
+      .last(),
+  ).toBeVisible();
+});
+test("ghi và phát lời nhắn trong thư bằng âm thanh mô phỏng", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(
+    browserName !== "chromium",
+    "Dùng nguồn âm thanh mô phỏng của Chromium",
+  );
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const ctx = new AudioContext(),
+        osc = ctx.createOscillator(),
+        dest = ctx.createMediaStreamDestination();
+      osc.connect(dest);
+      osc.start();
+      return dest.stream;
+    };
+  });
+  await page.goto("http://127.0.0.1:5200/studio.html");
+  await click(page, "Thư tình");
+  await click(page, "Ghi âm trên máy");
+  await page.getByText("Dừng ghi").waitFor();
+  await page.waitForTimeout(1100);
+  await click(page, "Dừng ghi");
+  await expect(page.getByText("Đã ghi xong.")).toBeVisible();
+  await expect
+    .poll(() =>
+      page
+        .locator("audio")
+        .first()
+        .evaluate((a) => (a as HTMLAudioElement).duration),
+    )
+    .toBeGreaterThan(0.4);
+  await click(page, "Xem trước");
+  for (let i = 0; i < 3; i++) await click(page, "Tiếp theo");
+  await click(page, "Mở thư");
+  await page.locator(".letter .voice button").click();
+  await expect
+    .poll(() =>
+      page
+        .locator(".letter audio")
+        .evaluate((a) => (a as HTMLAudioElement).currentTime),
+    )
+    .toBeGreaterThan(0);
 });

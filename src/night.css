@@ -1,0 +1,387 @@
+.nightscape {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(#14143120, #1715330a 56%, #11163144),
+    url("./assets/night.webp") center 76% / cover no-repeat,
+    #17152c;
+}
+.dome {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(black 0%, black 46%, transparent 68%);
+}
+.night main {
+  text-shadow:
+    0 2px 10px #170f35,
+    0 0 35px #211a40;
+  gap: 16px;
+}
+.night main h1 {
+  font-size: clamp(36px, 5vw, 68px);
+  color: #fff4d7;
+}
+.night main > p {
+  max-width: 540px;
+  font-weight: 750;
+}
+.night .map-star {
+  border: 1px solid #ffcf9677;
+  background: #191b4099;
+  color: #ffdea7;
+  letter-spacing: 0.035em;
+  font-size: 14px;
+}
+.night .map-star svg {
+  color: #ffda83;
+}
+.wish-stage {
+  position: relative;
+  perspective: 800px;
+  margin: 14px 0;
+  width: min(430px, 94%);
+}
+.wish-paper {
+  display: block;
+  text-align: left;
+  position: relative;
+  padding: 20px 28px 15px;
+  border-radius: 4px;
+  background: linear-gradient(
+    105deg,
+    #fff7df 0%,
+    #fffaec 47%,
+    #f4e6ce 50%,
+    #fff4df 51%,
+    #fff5e6
+  );
+  box-shadow: 0 16px 32px #22173252;
+  rotate: -1.4deg;
+  color: #704553;
+  text-shadow: none;
+  font: 700 26px/1.4 "Dancing Script Variable";
+}
+.wish-paper:before {
+  content: "";
+  background: repeating-linear-gradient(
+    45deg,
+    #f5b3a9bb 0 7px,
+    #fcd7aecc 7px 14px
+  );
+  width: 98px;
+  height: 28px;
+  position: absolute;
+  top: -11px;
+  right: 30px;
+  rotate: 9deg;
+}
+.wish-paper textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 68px;
+  max-height: 160px;
+  height: 68px;
+  border: none;
+  font: inherit;
+  font-size: 23px;
+  line-height: 33px;
+  background: repeating-linear-gradient(transparent 0 32px, #e2cdbb 32px 33px);
+  border-radius: 0;
+  padding: 0;
+  margin: 6px auto 10px;
+}
+.wish-paper textarea::placeholder {
+  color: #966e67;
+}
+.wish-paper span {
+  display: block;
+  font: 650 13px/1.4 "Nunito Variable";
+  color: #805552;
+}
+.night .send-wish {
+  color: #592b37;
+  background: linear-gradient(#ffe6ac, #ffc07c);
+  box-shadow:
+    0 4px #c0734e,
+    0 0 30px #ff9855a8;
+}
+.hover-light {
+  position: absolute;
+  animation: drift 7.5s ease-in-out infinite;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(4px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-11px) rotate(5deg);
+  }
+}
+.lantern {
+  display: block;
+  position: relative;
+  width: 1em;
+  height: 1em;
+  filter: drop-shadow(0 0 0.35em #fa753cbe) drop-shadow(0 0 0.85em #ff9d505e);
+}
+.flying .wish-paper {
+  animation: fold-note 0.85s ease-in both;
+}
+@keyframes fold-note {
+  45% {
+    transform: rotateX(60deg) scaleX(0.85);
+  }
+  100% {
+    transform: translateY(-24px) rotateY(78deg) rotateX(20deg) scale(0.42);
+    opacity: 0;
+  }
+}
+.hero-light {
+  position: absolute;
+  left: calc(50% - 0.5em);
+  top: 14%;
+  font-size: 91px;
+  animation: launch 2s 0.45s both;
+}
+@keyframes launch {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotateY(90deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-28px) rotateY(-12deg);
+  }
+  53% {
+    transform: translate(-20px, -12vh) rotate(-7deg);
+  }
+  100% {
+    opacity: 0.5;
+    transform: translate(33px, -85vh) rotate(12deg) scale(0.38);
+  }
+}
+.sky-chart {
+  width: min(94%, 72svh, 660px);
+  border: 1px solid #edce9399;
+  border-radius: 21px;
+  padding: 20px 18px;
+  background: radial-gradient(#393261, #10132e);
+  color: #ffebc3;
+  text-shadow: none;
+  font-size: 14px;
+}
+.sky-chart h2 {
+  font: 700 clamp(22px, 4vw, 34px) "Dancing Script Variable";
+  margin: 6px;
+}
+.sky-chart a {
+  color: #ecd2df;
+}
+.sky-chart > button {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  color: white;
+  background: none;
+  padding: 0;
+}
+.atlas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: auto;
+}
+.farewell {
+  max-width: 710px;
+  font: 700 clamp(27px, 3.1vw, 41px)/1.35 "Dancing Script Variable";
+  letter-spacing: 0;
+}
+.floating-prints {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 0;
+  perspective: 800px;
+}
+.floating-prints > div {
+  width: clamp(76px, 22vw, 154px);
+  padding: 6px 6px 21px;
+  background: #fff9ed;
+  rotate: calc(var(--offset) * 12deg);
+  box-shadow:
+    0 0 28px #ffb28d63,
+    0 15px 15px #19182d42;
+  animation: drift 5s ease-in-out infinite;
+  animation-delay: calc(var(--offset) * -1.6s);
+}
+.floating-prints > div:nth-child(2) {
+  z-index: 1;
+  translate: 0 -15px;
+}
+@media (max-width: 700px) {
+  .valley {
+    min-width: 640px;
+    height: 34vh;
+  }
+  .night main {
+    gap: 12px;
+  }
+  .night .map-star {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .hover-light {
+    scale: 0.63;
+  }
+  .hover-light:nth-child(odd) {
+    left: 1% !important;
+  }
+  .hover-light:nth-child(even) {
+    left: 92% !important;
+  }
+  .wish-paper {
+    padding: 18px 17px 13px;
+    font-size: 23px;
+  }
+  .wish-paper:before {
+    width: 65px;
+    right: 6px;
+  }
+  .sky-chart h2 {
+    margin-top: 26px;
+  }
+}
+.night .stars {
+  position: relative;
+  gap: 16px;
+}
+.stars .sticker {
+  width: 68px;
+  position: relative;
+}
+.night .stars button,
+.night .stars button[aria-pressed] {
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  transition: scale 0.28s;
+  filter: drop-shadow(0 0 9px #ffb03b75);
+  animation: drift 5s ease-in-out infinite;
+}
+.night .stars button[aria-pressed="true"],
+.night .stars button:hover {
+  scale: 1.16;
+  filter: drop-shadow(0 0 14px #ffda7acc);
+}
+.night .stars.trio {
+  width: min(398px, 93vw);
+  height: clamp(109px, 16vh, 144px);
+  display: block;
+  margin: -7px 0 -10px;
+}
+.night .trio button {
+  position: absolute;
+  translate: -50% -50%;
+}
+.trio button:nth-of-type(1) {
+  left: 16%;
+  top: 63%;
+  rotate: -8deg;
+}
+.trio button:nth-of-type(2) {
+  left: 46%;
+  top: 29%;
+  rotate: 7deg;
+  animation-delay: -3s;
+}
+.trio button:nth-of-type(3) {
+  left: 81%;
+  top: 58%;
+  rotate: 10deg;
+  animation-delay: -1.6s;
+}
+.trio button:nth-of-type(1) .sticker {
+  width: clamp(53px, 16vw, 69px);
+}
+.trio button:nth-of-type(2) .sticker {
+  width: clamp(68px, 20vw, 85px);
+}
+.trio button:nth-of-type(3) .sticker {
+  width: clamp(60px, 17vw, 74px);
+}
+.starmap-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.map-star .motif-moon {
+  width: 27px;
+}
+.night main > p {
+  color: #fffbed;
+  text-shadow:
+    0 1px 4px #211530,
+    0 0 16px #261330,
+    0 0 5px #261330;
+}
+.night .hover-light {
+  font-size: inherit;
+}
+.lantern .sticker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lantern:after {
+  content: "";
+  inset: 34% -15% -10%;
+  position: absolute;
+  background: radial-gradient(ellipse, #ffed9dab, transparent 66%);
+  animation: pulse 2s infinite;
+}
+.night .hover-light:nth-child(even) {
+  rotate: -7deg;
+}
+.night .hover-light:nth-child(odd) {
+  rotate: 6deg;
+}
+.night footer button {
+  background: #12142f59;
+}
+.night .farewell {
+  text-shadow:
+    0 2px 7px #1d1337,
+    0 1px 15px #241636;
+}
+@media (max-width: 760px) {
+  .nightscape {
+    background-position: 23% center;
+  }
+  .night .trio {
+    width: min(90vw, 350px);
+  }
+  .night main {
+    padding: 10px 0;
+  }
+  .night .map-star {
+    font-size: 11px;
+  }
+  .night main h1 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+  .night .hover-light {
+    opacity: 0.8;
+  }
+}
