@@ -145,6 +145,11 @@ test("hành trình và khóa", async ({ page, browserName }) => {
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(
     "OLU_PRIVATE",
   );
+  // Let the last artwork and fonts finish loading before replacing the document.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(Array.from(document.images, (image) => image.decode()));
+  });
   await page.reload();
   await enter(page, pw);
   await expect(page.getByText("Một điều ước cuối")).toBeVisible();

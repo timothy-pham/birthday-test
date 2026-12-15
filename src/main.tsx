@@ -1,6 +1,7 @@
 import "./style.css";
 import { touch } from "./sound";
-import { Component, useRef, useState, type ReactNode } from "react";
+import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Eye, EyeOff, LockKeyhole, ArrowRight } from "lucide-react";
 import { Bunny, Sky, Sticker } from "./Art";
@@ -38,6 +39,16 @@ function App() {
     show(false);
     warn("");
   }
+  useEffect(() => {
+    // A page restored from the back/forward cache must start locked too.
+    function leave() {
+      const input = document.querySelector<HTMLInputElement>('input[name="pass"]');
+      if (input) input.value = "";
+      flushSync(lock);
+    }
+    window.addEventListener("pagehide", leave);
+    return () => window.removeEventListener("pagehide", leave);
+  }, []);
   if (book) return <Story book={book} lock={lock} />;
   return (
     <div className="gate">
