@@ -29,8 +29,16 @@ export function setSound(on: boolean, volume: number) {
 export function play(
   name: "wax" | "wind" | "shutter" | "pen" | "pop" | "spark",
 ) {
-  if (Howler.ctx?.state === "suspended") return;
-  sound?.play(name);
+  const current = sound;
+  if (!current) return;
+  if (Howler.ctx?.state === "suspended") {
+    // Web Audio can sleep between chapters. Drop a late cue after muting.
+    void Howler.ctx.resume().then(() => {
+      if (sound === current) current.play(name);
+    }).catch(() => {});
+    return;
+  }
+  current.play(name);
 }
 export function touch(ms = 10) {
   try {
