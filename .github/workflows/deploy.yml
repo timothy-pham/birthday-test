@@ -21,15 +21,18 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - name: Kiểm tra và nạp gói mã hóa
+        run: npx tsx tools/pages.ts
+        env:
+          OLU_ENCRYPTED_ZIP: ${{ secrets.OLU_ENCRYPTED_ZIP }}
       - run: npm run build
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run e2e
         env:
           BASE_PATH: /
-      - run: npm run build:demo
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-demo
+          path: dist
   publish:
     needs: check
     runs-on: ubuntu-latest
