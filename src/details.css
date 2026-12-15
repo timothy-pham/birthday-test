@@ -136,11 +136,11 @@ dialog .photo {
   outline: 1px dashed #b77657;
   outline-offset: 3px;
 }
-.scratch > button {
+.scratch > small {
+  display:block;
   margin-top: 7px;
   background: none;
   font-size: 14px;
-  text-decoration: underline;
 }
 .revealed {
   animation: appear 0.45s both;

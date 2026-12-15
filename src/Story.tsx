@@ -58,7 +58,15 @@ const fresh: Progress = { page: 1, max: 1, games: [], eggs: [], complete: [] };
 function add<T>(list: T[], item: T) {
   return [...new Set([...list, item])];
 }
-export function Story({ book, lock }: { book: Session; lock: () => void }) {
+export function Story({
+  book,
+  lock,
+  music,
+}: {
+  music?: React.ReactNode;
+  book: Session;
+  lock: () => void;
+}) {
   const d = book.data,
     b = d.birthday,
     s = d.secrets,
@@ -261,7 +269,7 @@ export function Story({ book, lock }: { book: Session; lock: () => void }) {
             {book.demo ? "Bản mẫu" : n + " / 6"}
           </button>
           <div className="row">
-            <AudioBar book={book} />
+            {music ?? <AudioBar book={book} />}
             <button title="Khóa lại" aria-label="Khóa lại" onClick={lock}>
               <Lock />
             </button>

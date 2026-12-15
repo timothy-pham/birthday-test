@@ -61,7 +61,7 @@ test("hành trình và khóa", async ({ page, browserName }) => {
   console.log(browserName, "ms", Date.now() - start);
   await click(page, "Mở phong thư");
   await click(page, "Đến bữa tiệc");
-  await click(page, "Phát nhạc");
+  await expect(page.getByLabel("Tạm dừng nhạc")).toBeVisible();
   await expect
     .poll(() =>
       page.locator("audio").evaluate((a: HTMLAudioElement) => a.paused),
@@ -247,17 +247,13 @@ test("quà thêm, ảnh lỗi, bản đồ và tiến trình", async ({ page }) 
   await expect(page.getByText(/Mình đã bên nhau/)).toBeVisible();
   await page.getByText("Mở khi vui").click();
   await page.getByText("Lời thư").waitFor();
-  const cover = page.locator(".scratch canvas");
-  await cover.scrollIntoViewIfNeeded();
-  const rect = (await cover.boundingBox())!;
-  await page.mouse.move(rect.x + 2, rect.y + rect.height * 0.5);
-  await page.mouse.down();
-  await page.mouse.move(rect.x + rect.width - 2, rect.y + rect.height * 0.5, {
-    steps: 24,
-  });
-  await page.mouse.up();
-  await expect(cover).toHaveCount(0);
+  await scratchAll(page);
+  const file = page.waitForEvent("download");
   await click(page, "Dùng phiếu");
+  const download = await file;
+  const meta = await sharp(await download.path()).metadata();
+  expect(meta.format).toBe("png");
+  expect(meta.width).toBe(1500);
   await expect(page.getByText(/Đã dùng trong phiên/)).toBeVisible();
   await click(page, "Bản đồ hành trình");
   await page.locator("nav button").first().click();
@@ -294,7 +290,7 @@ test("bản mẫu tách biệt, màn hình hẹp và thao tác chạm", async ({
         "data-scene",
         "6",
       );
-      await click(page, "Mở không cần cào");
+      await scratchAll(page);
       await page.keyboard.press("ArrowRight");
       await expect(page.locator("dialog .scene")).toHaveAttribute(
         "data-scene",
@@ -368,3 +364,20 @@ test("ghi và phát lời nhắn trong thư bằng âm thanh mô phỏng", async
     )
     .toBeGreaterThan(0);
 });
+
+async function scratchAll(page: Page) {
+  const cover = page.locator(".scratch canvas");
+  await cover.scrollIntoViewIfNeeded();
+  const r = (await cover.boundingBox())!;
+  await expect(page.getByText("Mở không cần cào")).toHaveCount(0);
+  for (const fraction of [0.5, 0.1, 0.9]) {
+    await page.mouse.move(r.x + 2, r.y + r.height * fraction);
+    await page.mouse.down();
+    await page.mouse.move(r.x + r.width - 2, r.y + r.height * fraction, {
+      steps: 12,
+    });
+    await page.mouse.up();
+    if (fraction === 0.5) await expect(cover).toBeVisible();
+  }
+  await expect(cover).toHaveCount(0);
+}

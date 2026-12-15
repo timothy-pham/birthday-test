@@ -15,14 +15,14 @@ import { Scenery } from "./Scenery";
 import { motion } from "motion/react";
 import { mime } from "./vault";
 import type { Session } from "./Story";
-function useFile(book: Session, id: string) {
+export function useFile(book: Session | undefined, id: string) {
   const [url, set] = useState(""),
     [retry, again] = useState(0);
   useEffect(() => {
     let active = true,
       blob = "";
     set("");
-    if (id)
+    if (id && book)
       book
         .load(id)
         .then((b) => {

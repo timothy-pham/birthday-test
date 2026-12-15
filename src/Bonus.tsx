@@ -1,3 +1,4 @@
+import { downloadCoupon } from "./coupon";
 import { Sticker } from "./Art";
 import { Scratch } from "./Scratch";
 import { useEffect, useState } from "react";
@@ -12,6 +13,8 @@ export default function Bonus({
   eggs: string[];
 }) {
   const { birthday: b, settings, bonus } = book.data;
+  const [busy, pending] = useState(""),
+    [failed, fail] = useState("");
   const [now, tick] = useState(() => Date.now()),
     [used, set] = useState<string[]>([]);
   useEffect(() => {
@@ -85,18 +88,37 @@ export default function Bonus({
           <Scratch>
             <p>{a.text}</p>
             <button
-              onClick={() =>
-                set(
-                  used.includes(a.id)
-                    ? used.filter((id) => id !== a.id)
-                    : [...used, a.id],
-                )
-              }
+              disabled={!!busy}
+              onClick={async () => {
+                pending(a.id);
+                fail("");
+                try {
+                  await downloadCoupon(b, a);
+                  set((prev) => (prev.includes(a.id) ? prev : [...prev, a.id]));
+                } catch {
+                  fail(a.id);
+                } finally {
+                  pending("");
+                }
+              }}
             >
-              {used.includes(a.id)
-                ? "Đã dùng trong phiên này · Hoàn tác"
-                : "Dùng phiếu"}
+              {busy === a.id
+                ? "Đang tạo ảnh…"
+                : used.includes(a.id)
+                  ? "Tải lại ảnh phiếu"
+                  : "Dùng phiếu"}
             </button>
+            {failed === a.id && (
+              <p role="alert">Chưa tạo được ảnh phiếu. Chị thử lại nhé.</p>
+            )}
+            {used.includes(a.id) && (
+              <div>
+                <small>Đã dùng trong phiên này</small>{" "}
+                <button onClick={() => set(used.filter((id) => id !== a.id))}>
+                  Hoàn tác
+                </button>
+              </div>
+            )}
           </Scratch>
         </section>
       ))}
