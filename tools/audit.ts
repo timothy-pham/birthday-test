@@ -19,7 +19,7 @@ async function audit(dir: string) {
     if (
       name === "melody.mp3" &&
       createHash("sha256").update(b).digest("hex") ===
-        "6c9d80df65fb4b0f9c5dd823f2370c15e1424e79db9c6e2a8d0ecefa2e3b2cc1"
+        "74cab68d261b69ab98f946111da35d0452309e61772c66647cf5f3188eedda5c"
     )
       continue;
     if (
