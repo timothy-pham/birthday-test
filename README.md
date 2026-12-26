@@ -53,4 +53,4 @@ gh variable set OLU_GIFT_RELEASE --body "$tag"
 
 Trong Settings → Pages chọn GitHub Actions. Đẩy thay đổi đã kiểm tra lên main. Nếu chỉ cập nhật gói, dùng `git commit --allow-empty -m "Cập nhật quà đã mã hóa"` rồi `git push origin main`. Theo dõi bằng `gh run watch`. Kiểm tra trang trong cửa sổ riêng tư với mật khẩu sai, đúng và sau khi tải lại. Bất kỳ ai cũng có thể tải bản mã để thử mật khẩu ngoại tuyến.
 
-Xem [tình trạng dự án](PROJECT_STATUS.md) và [bộ tranh](docs/ARTWORK.md).
+Xem [tình trạng dự án](PROJECT_STATUS.md), [bộ tranh](docs/ARTWORK.md) và [hướng dẫn từng bước triển khai `encrypted.zip`](docs/DEPLOY_GUIDE.md).

@@ -1,13 +1,13 @@
-import { z } from "zod";
+import { z } from "zod"
 const required = z.string().trim().min(1).max(20000),
   str = z.string().max(20000),
-  id = z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/);
-const date = z.union([z.literal(""), z.iso.date()]);
+  id = z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/)
+const date = z.union([z.literal(""), z.iso.date()])
 const item = z.object({ id }),
   note = item.extend({ text: required }),
-  notes = z.array(note);
-export const greetingLimit = 1000;
-export const addressLimit = 60;
+  notes = z.array(note)
+export const greetingLimit = 5000
+export const addressLimit = 60
 export const schema = z
   .strictObject({
     version: z.literal(1),
@@ -58,10 +58,10 @@ export const schema = z
     settings: z.object({
       timezone: required.refine((v) => {
         try {
-          new Intl.DateTimeFormat("vi", { timeZone: v });
-          return true;
+          new Intl.DateTimeFormat("vi", { timeZone: v })
+          return true
         } catch {
-          return false;
+          return false
         }
       }),
       theme: z.enum(["Hồng", "Tím"]),
@@ -94,16 +94,16 @@ export const schema = z
     }),
   })
   .superRefine((v, c) => {
-    const ids = new Set<string>();
+    const ids = new Set<string>()
     JSON.stringify(v, (k, x) => {
       if (k === "id") {
-        if (ids.has(x)) c.addIssue({ code: "custom", message: "Mã bị trùng" });
-        ids.add(x);
+        if (ids.has(x)) c.addIssue({ code: "custom", message: "Mã bị trùng" })
+        ids.add(x)
       }
-      return x;
-    });
-  });
-export type Data = z.infer<typeof schema>;
+      return x
+    })
+  })
+export type Data = z.infer<typeof schema>
 export function refs(d: Data) {
   return [
     ...new Set(
@@ -114,11 +114,11 @@ export function refs(d: Data) {
         ...d.bonus.letters.map((x) => x.image),
       ].filter(Boolean),
     ),
-  ];
+  ]
 }
 export const validate = (v: unknown) => {
-  const r = schema.safeParse(v);
+  const r = schema.safeParse(v)
   if (!r.success)
-    throw Error("Kiểm tra trường bắt buộc, mã trùng, múi giờ và ngày tháng.");
-  return r.data;
-};
+    throw Error("Kiểm tra trường bắt buộc, mã trùng, múi giờ và ngày tháng.")
+  return r.data
+}
